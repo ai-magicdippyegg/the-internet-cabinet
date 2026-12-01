@@ -474,5 +474,94 @@
       menuToggle.focus();
     }
   });
+  // Museum: let visitors browse the web-history exhibition by era.
+  $(".museum-filter").forEach(button => button.addEventListener("click", () => {
+    const era = button.dataset.era;
+    $(".museum-filter").forEach(item => item.classList.toggle("selected", item === button));
+    $(".museum-item").forEach(item => {
+      item.hidden = era !== "all" && item.dataset.era !== era;
+    });
+  }));
+
+  // Observatory: live clocks in several time zones, with no external API.
+  const zones = ["Australia/Melbourne", "Europe/London", "America/New_York", "Asia/Tokyo"];
+  const timeFormatters = new Map(zones.map(zone => [zone, new Intl.DateTimeFormat("en-AU", {
+    timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+  })]));
+  const dateFormatters = new Map(zones.map(zone => [zone, new Intl.DateTimeFormat("en-AU", {
+    timeZone: zone, weekday: "short", day: "2-digit", month: "short", year: "numeric"
+  })]));
+  const updateObservatory = () => {
+    const now = new Date();
+    zones.forEach(zone => {
+      const time = $("[data-zone='" + zone + "']");
+      const date = $("[data-date-zone='" + zone + "']");
+      if (time) time.textContent = timeFormatters.get(zone).format(now);
+      if (date) date.textContent = dateFormatters.get(zone).format(now).toUpperCase();
+    });
+    const year = now.getFullYear();
+    const start = new Date(year, 0, 1);
+    const next = new Date(year + 1, 0, 1);
+    const dayNumber = Math.floor((Date.UTC(year, now.getMonth(), now.getDate()) - Date.UTC(year, 0, 1)) / 86400000) + 1;
+    const totalDays = Math.round((Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000);
+    const progress = Math.min(100, dayNumber / totalDays * 100);
+    const daysLeft = totalDays - dayNumber;
+    $("#year-observer-label").textContent = year + " is underway.";
+    $("#year-observer-description").textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) + " is day " + dayNumber + " of " + totalDays + ".";
+    $("#year-progress-label").textContent = progress.toFixed(1) + "%";
+    $("#year-progress-bar").style.width = progress + "%";
+    $("#year-day-count").textContent = "DAY " + String(dayNumber).padStart(3, "0");
+    $("#year-days-left").textContent = daysLeft + (daysLeft === 1 ? " DAY LEFT" : " DAYS LEFT");
+  };
+  updateObservatory();
+  setInterval(updateObservatory, 1000);
+
+  // Attic archive: filter the recovered objects.
+  $(".attic-filter").forEach(button => button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+    $(".attic-filter").forEach(item => item.classList.toggle("selected", item === button));
+    $(".archive-card").forEach(card => {
+      card.hidden = category !== "all" && card.dataset.category !== category;
+    });
+  }));
+
+  // Five hidden brass keys. Collection is saved only in this visitor's browser.
+  const secretButtons = $(".secret-token");
+  const secretCount = $("#secret-count");
+  const secretProgress = $("#secret-progress");
+  let foundSecrets = [];
+  try {
+    const savedSecrets = JSON.parse(localStorage.getItem("cabinet-hidden-keys") || "[]");
+    if (Array.isArray(savedSecrets)) foundSecrets = savedSecrets.filter(key => ["one", "two", "three", "four", "five"].includes(key));
+  } catch (_) {}
+  const renderSecrets = () => {
+    secretButtons.forEach(button => {
+      const found = foundSecrets.includes(button.dataset.secret);
+      button.classList.toggle("found", found);
+      button.title = found ? "Key collected!" : "A tiny brass key. What could it be?";
+      button.setAttribute("aria-label", found ? "Brass key collected" : "Collect a hidden brass key");
+    });
+    secretCount.textContent = foundSecrets.length + " / 5";
+    secretProgress.style.width = (foundSecrets.length / 5 * 100) + "%";
+  };
+  secretButtons.forEach(button => button.addEventListener("click", () => {
+    const key = button.dataset.secret;
+    if (foundSecrets.includes(key)) {
+      toast("You already found this little key.");
+      return;
+    }
+    foundSecrets.push(key);
+    try { localStorage.setItem("cabinet-hidden-keys", JSON.stringify(foundSecrets)); } catch (_) {}
+    renderSecrets();
+    toast(foundSecrets.length === 5 ? "ALL FIVE KEYS! The attic curator is impressed." : "A tiny brass key collected. " + (5 - foundSecrets.length) + " left.");
+  }));
+  $("#secret-reset").addEventListener("click", () => {
+    foundSecrets = [];
+    try { localStorage.removeItem("cabinet-hidden-keys"); } catch (_) {}
+    renderSecrets();
+    toast("The key hunt has been reset.");
+  });
+  renderSecrets();
+
   console.info("The Internet Cabinet is open. Welcome in.");
 })();

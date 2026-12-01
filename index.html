@@ -31,12 +31,16 @@
       <a href="#arcade" class="nav-link">ARCADE <span>02</span></a>
       <a href="#workshop" class="nav-link">WORKSHOP <span>03</span></a>
       <a href="#field-notes" class="nav-link">FIELD NOTES <span>04</span></a>
-      <a href="#directory" class="nav-link">DIRECTORY <span>05</span></a>
-      <a href="#guestbook" class="nav-link">GUESTBOOK <span>06</span></a>
+      <a href="#museum" class="nav-link">MUSEUM <span>05</span></a>
+      <a href="#observatory" class="nav-link">OBSERVATORY <span>06</span></a>
+      <a href="#directory" class="nav-link">DIRECTORY <span>08</span></a>
+      <a href="#attic" class="nav-link">ATTIC <span>09</span></a>
+      <a href="#guestbook" class="nav-link">GUESTBOOK <span>10</span></a>
     </nav>
 
     <main id="main">
       <section class="hero section-anchor" id="top">
+        <button class="secret-token token-one" data-secret="one" aria-label="Collect a hidden brass key">✦</button>
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-line"></span> WELCOME, INTERNET EXPLORER <span class="eyebrow-stamp">NOT THE BROWSER</span></div>
@@ -85,7 +89,7 @@
       <section class="departments content-wrap section-anchor" id="departments">
         <div class="section-heading">
           <div><div class="section-kicker">01 / PICK A DOOR</div><h2>The departments<span class="period">.</span></h2></div>
-          <p>Seven highly official departments. Zero actual paperwork.</p>
+          <p>Nine highly official departments. Zero actual paperwork.</p>
         </div>
         <div class="department-grid">
           <a class="department-card card-orange" href="#arcade"><div class="card-index">DEPT. 001</div><div class="department-icon">▣</div><h3>The Arcade</h3><p>Games of questionable importance. High scores of questionable legitimacy.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
@@ -94,6 +98,9 @@
           <a class="department-card card-purple" href="#directory"><div class="card-index">DEPT. 004</div><div class="department-icon">▤</div><h3>The Directory</h3><p>A map of the building. Because wandering aimlessly is tiring.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
           <a class="department-card card-yellow" href="#pixel-room"><div class="card-index">DEPT. 005</div><div class="department-icon">▦</div><h3>Pixel Room</h3><p>A tiny canvas for making extremely tiny pieces of art.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
           <a class="department-card card-pink" href="#guestbook"><div class="card-index">DEPT. 006</div><div class="department-icon">✎</div><h3>The Guestbook</h3><p>Leave a note for future visitors. It stays on this device.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-blue" href="#museum"><div class="card-index">DEPT. 007</div><div class="department-icon">⌛</div><h3>Internet Museum</h3><p>Walk through the inventions and milestones that built the web.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-green" href="#observatory"><div class="card-index">DEPT. 008</div><div class="department-icon">◎</div><h3>The Observatory</h3><p>Watch clocks around the world and keep an eye on time itself.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-yellow" href="#attic"><div class="card-index">DEPT. 009</div><div class="department-icon">⌂</div><h3>The Attic</h3><p>Old files, odd objects, and five tiny keys to hunt down.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
         </div>
       </section>
 
@@ -102,6 +109,7 @@
       </section>
 
       <section class="arcade-section content-wrap section-anchor" id="arcade">
+        <button class="secret-token token-two" data-secret="two" aria-label="Collect a hidden brass key">✦</button>
         <div class="section-heading">
           <div><div class="section-kicker">02 / INSERT IMAGINARY COIN</div><h2>The arcade<span class="period">.</span></h2></div>
           <p>Small games. Big distractions. Your browser is the console.</p>
@@ -201,6 +209,7 @@
       </section>
 
       <section class="field-section section-anchor" id="field-notes">
+        <button class="secret-token token-three" data-secret="three" aria-label="Collect a hidden brass key">✦</button>
         <div class="content-wrap">
           <div class="section-heading">
             <div><div class="section-kicker">05 / COLLECTED KNOWLEDGE</div><h2>Field notes & oddities<span class="period">.</span></h2></div>
@@ -217,25 +226,102 @@
         </div>
       </section>
 
+      <section class="museum-section content-wrap section-anchor" id="museum">
+        <button class="secret-token token-four" data-secret="four" aria-label="Collect a hidden brass key">✦</button>
+        <div class="section-heading">
+          <div><div class="section-kicker">06 / A WALK THROUGH THE WIRES</div><h2>The internet museum<span class="period">.</span></h2></div>
+          <p>A small timeline of a very big idea. Pick an era to filter the exhibits.</p>
+        </div>
+        <div class="museum-intro"><div class="museum-seal">WWW<br><b>1991</b></div><p>The web did not appear fully formed. It grew through experiments, standards, browsers, communities, and an extraordinary number of personal homepages.</p></div>
+        <div class="museum-filters" role="group" aria-label="Filter museum exhibits">
+          <button class="museum-filter selected" data-era="all">ALL EXHIBITS</button><button class="museum-filter" data-era="foundations">FOUNDATIONS</button><button class="museum-filter" data-era="browsers">BROWSERS</button><button class="museum-filter" data-era="communities">COMMUNITIES</button><button class="museum-filter" data-era="modern">MODERN WEB</button>
+        </div>
+        <div class="museum-timeline" id="museum-timeline">
+          <article class="museum-item" data-era="foundations"><span class="museum-year">1969</span><div class="museum-dot"></div><div><span class="museum-category">NETWORKS</span><h3>A network sends its first message</h3><p>ARPANET connects its first two sites. The first attempted message is famously interrupted after the first two letters.</p></div></article>
+          <article class="museum-item" data-era="foundations"><span class="museum-year">1983</span><div class="museum-dot"></div><div><span class="museum-category">PROTOCOLS</span><h3>TCP/IP becomes the common language</h3><p>ARPANET switches to TCP/IP, an important step toward the network architecture used by the modern internet.</p></div></article>
+          <article class="museum-item" data-era="foundations"><span class="museum-year">1989</span><div class="museum-dot"></div><div><span class="museum-category">THE WEB</span><h3>A proposal for the World Wide Web</h3><p>Tim Berners-Lee proposes a system for linking information across computers at CERN.</p></div></article>
+          <article class="museum-item" data-era="foundations"><span class="museum-year">1991</span><div class="museum-dot"></div><div><span class="museum-category">THE WEB</span><h3>The first website goes public</h3><p>The early web explains itself: what it is, how to use it, and how to make your own pages.</p></div></article>
+          <article class="museum-item" data-era="browsers"><span class="museum-year">1993</span><div class="museum-dot"></div><div><span class="museum-category">BROWSERS</span><h3>Mosaic brings images into the page</h3><p>The Mosaic browser helps make the web more approachable, including by displaying images alongside text.</p></div></article>
+          <article class="museum-item" data-era="communities"><span class="museum-year">1994</span><div class="museum-dot"></div><div><span class="museum-category">PERSONAL WEB</span><h3>Personal homepages multiply</h3><p>Services like GeoCities make it easier for people to build their own little corners of the web.</p></div></article>
+          <article class="museum-item" data-era="browsers"><span class="museum-year">1995</span><div class="museum-dot"></div><div><span class="museum-category">WEB TOOLS</span><h3>JavaScript arrives</h3><p>A new scripting language lets web pages react to visitors instead of only presenting documents.</p></div></article>
+          <article class="museum-item" data-era="communities"><span class="museum-year">2001</span><div class="museum-dot"></div><div><span class="museum-category">KNOWLEDGE</span><h3>Wikipedia launches</h3><p>A collaboratively written encyclopedia opens to the public and grows into a huge reference library.</p></div></article>
+          <article class="museum-item" data-era="browsers"><span class="museum-year">2004</span><div class="museum-dot"></div><div><span class="museum-category">BROWSERS</span><h3>Firefox 1.0 is released</h3><p>A new generation of browser competition helps bring features and user choice into focus.</p></div></article>
+          <article class="museum-item" data-era="communities"><span class="museum-year">2005</span><div class="museum-dot"></div><div><span class="museum-category">VIDEO</span><h3>YouTube opens its doors</h3><p>Uploading and sharing video becomes a lot more accessible to ordinary internet users.</p></div></article>
+          <article class="museum-item" data-era="modern"><span class="museum-year">2008</span><div class="museum-dot"></div><div><span class="museum-category">DEVELOPMENT</span><h3>GitHub launches</h3><p>Git-based collaboration gets a social home, changing how many developers share and review code.</p></div></article>
+          <article class="museum-item" data-era="modern"><span class="museum-year">2010s</span><div class="museum-dot"></div><div><span class="museum-category">EVERYWHERE</span><h3>The web becomes pocket-sized</h3><p>Responsive layouts, fast mobile networks, and capable phones make the browser a daily destination.</p></div></article>
+        </div>
+        <div class="museum-footer-note">THE EXHIBITION IS INCOMPLETE. THE INTERNET IS VERY LARGE.</div>
+      </section>
+
       <section class="big-quote"><div class="quote-mark">“</div><blockquote>The internet is a series of rooms, and someone forgot to label half the doors.</blockquote><span>— THE CABINET CURATOR, PROBABLY</span></section>
+
+      <section class="observatory-section section-anchor" id="observatory">
+        <button class="secret-token token-five" data-secret="five" aria-label="Collect a hidden brass key">✦</button>
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div><div class="section-kicker">07 / THE WORLD KEEPS TURNING</div><h2>The observatory<span class="period">.</span></h2></div>
+            <p>Four windows into the same moment. All clocks update live.</p>
+          </div>
+          <div class="observatory-topline"><span>GLOBAL TIME DESK</span><span><i class="status-dot"></i> LIVE · YOUR DEVICE CLOCK</span></div>
+          <div class="world-clocks">
+            <article class="world-clock clock-local"><span class="clock-city">MELBOURNE</span><strong data-zone="Australia/Melbourne">--:--:--</strong><span class="clock-date" data-date-zone="Australia/Melbourne">LOADING LOCAL TIME</span><span class="clock-zone">AUSTRALIA</span></article>
+            <article class="world-clock"><span class="clock-city">LONDON</span><strong data-zone="Europe/London">--:--:--</strong><span class="clock-date" data-date-zone="Europe/London">LOADING TIME</span><span class="clock-zone">UNITED KINGDOM</span></article>
+            <article class="world-clock"><span class="clock-city">NEW YORK</span><strong data-zone="America/New_York">--:--:--</strong><span class="clock-date" data-date-zone="America/New_York">LOADING TIME</span><span class="clock-zone">UNITED STATES</span></article>
+            <article class="world-clock"><span class="clock-city">TOKYO</span><strong data-zone="Asia/Tokyo">--:--:--</strong><span class="clock-date" data-date-zone="Asia/Tokyo">LOADING TIME</span><span class="clock-zone">JAPAN</span></article>
+          </div>
+          <div class="year-observer">
+            <div class="year-copy"><div class="panel-label">THE CURRENT YEAR</div><h3 id="year-observer-label">2026 is underway.</h3><p id="year-observer-description">Every day is a little part of the whole.</p></div>
+            <div class="year-progress-wrap"><div class="year-progress-meta"><span>YEAR PROGRESS</span><b id="year-progress-label">0%</b></div><div class="year-progress"><i id="year-progress-bar"></i></div><div class="year-progress-meta year-progress-bottom"><span id="year-day-count">DAY 001</span><span id="year-days-left">364 DAYS LEFT</span></div></div>
+          </div>
+          <div class="observatory-note"><span>✳</span> Time zones are calculated by your browser using the IANA time-zone database. No server clock is involved.</div>
+        </div>
+      </section>
 
       <section class="directory-section content-wrap section-anchor" id="directory">
         <div class="section-heading">
-          <div><div class="section-kicker">06 / YOU ARE HERE</div><h2>The directory<span class="period">.</span></h2></div>
+          <div><div class="section-kicker">08 / YOU ARE HERE</div><h2>The directory<span class="period">.</span></h2></div>
           <p>For those who prefer a little structure with their chaos.</p>
         </div>
         <div class="directory-layout">
           <div class="directory-map"><div class="map-title">CABINET FLOOR PLAN <span>NOT TO SCALE</span></div><div class="map-building">
             <a href="#top" class="map-room room-home">LOBBY<small>00</small></a><a href="#arcade" class="map-room room-arcade">ARCADE<small>01</small></a><a href="#workshop" class="map-room room-workshop">WORKSHOP<small>02</small></a><a href="#field-notes" class="map-room room-field">FIELD NOTES<small>03</small></a><a href="#pixel-room" class="map-room room-pixel">PIXEL ROOM<small>04</small></a><a href="#guestbook" class="map-room room-guest">GUESTBOOK<small>05</small></a><div class="map-hall">MAIN HALLWAY ↔</div>
           </div><div class="map-legend"><span><i class="legend-orange"></i> PLAY</span><span><i class="legend-blue"></i> EXPERIMENT</span><span><i class="legend-green"></i> LEARN</span><span><i class="legend-purple"></i> CREATE</span></div></div>
-          <div class="directory-list"><div class="directory-item"><span>00</span><div><b>Main lobby</b><small>The beginning of the beginning</small></div><a href="#top">↗</a></div><div class="directory-item"><span>01</span><div><b>The arcade</b><small>Games, scores, and questionable skill</small></div><a href="#arcade">↗</a></div><div class="directory-item"><span>02</span><div><b>The workshop</b><small>Generators, timers, and terminal tricks</small></div><a href="#workshop">↗</a></div><div class="directory-item"><span>03</span><div><b>Field notes</b><small>Interesting things from outside</small></div><a href="#field-notes">↗</a></div><div class="directory-item"><span>04</span><div><b>Pixel room</b><small>Make pixel art and download it</small></div><a href="#pixel-room">↗</a></div><div class="directory-item"><span>05</span><div><b>Guestbook</b><small>Leave a message on this device</small></div><a href="#guestbook">↗</a></div></div>
+          <div class="directory-list"><div class="directory-item"><span>00</span><div><b>Main lobby</b><small>The beginning of the beginning</small></div><a href="#top">↗</a></div><div class="directory-item"><span>01</span><div><b>The arcade</b><small>Games, scores, and questionable skill</small></div><a href="#arcade">↗</a></div><div class="directory-item"><span>02</span><div><b>The workshop</b><small>Generators, timers, and terminal tricks</small></div><a href="#workshop">↗</a></div><div class="directory-item"><span>03</span><div><b>Field notes</b><small>Interesting things from outside</small></div><a href="#field-notes">↗</a></div><div class="directory-item"><span>04</span><div><b>Pixel room</b><small>Make pixel art and download it</small></div><a href="#pixel-room">↗</a></div><div class="directory-item"><span>05</span><div><b>Guestbook</b><small>Leave a message on this device</small></div><a href="#guestbook">↗</a></div><div class="directory-item"><span>06</span><div><b>Internet museum</b><small>A timeline of the web</small></div><a href="#museum">↗</a></div><div class="directory-item"><span>07</span><div><b>The observatory</b><small>Live world clocks and calendar progress</small></div><a href="#observatory">↗</a></div><div class="directory-item"><span>08</span><div><b>The attic</b><small>Lost objects and hidden keys</small></div><a href="#attic">↗</a></div></div>
         </div>
       </section>
 
       <section class="guestbook-section section-anchor" id="guestbook">
         <div class="content-wrap guestbook-layout">
-          <div class="guestbook-copy"><div class="section-kicker">07 / SIGN THE VISITOR LOG</div><h2>Have a nice<br><em>internet day.</em></h2><p>Leave a message for the next curious person who wanders through. Messages are stored locally in your browser, not sent to a server.</p><div class="guestbook-stamp">VISITOR<br>APPROVED <b>✳</b></div></div>
+          <div class="guestbook-copy"><div class="section-kicker">10 / SIGN THE VISITOR LOG</div><h2>Have a nice<br><em>internet day.</em></h2><p>Leave a message for the next curious person who wanders through. Messages are stored locally in your browser, not sent to a server.</p><div class="guestbook-stamp">VISITOR<br>APPROVED <b>✳</b></div></div>
           <div class="guestbook-form-wrap"><form id="guestbook-form" class="guestbook-form"><label for="guest-name">YOUR NAME / ALIAS</label><input id="guest-name" maxlength="32" placeholder="An internet explorer" required><label for="guest-message">YOUR MESSAGE</label><textarea id="guest-message" maxlength="220" rows="4" placeholder="This place is suspiciously large..." required></textarea><div class="form-bottom"><span id="guest-char-count">0 / 220</span><button class="button button-dark" type="submit">ADD TO THE BOOK ↗</button></div></form><div class="guest-messages" id="guest-messages"><div class="empty-book">The guestbook is open. You could be the first entry.</div></div></div>
+        </div>
+      </section>
+
+      <section class="attic-section section-anchor" id="attic">
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div><div class="section-kicker">09 / DO NOT STACK BOXES NEAR THE STAIRS</div><h2>The attic<span class="period">.</span></h2></div>
+            <p>The dusty upper floor. Most objects are harmless. Probably.</p>
+          </div>
+          <div class="attic-feature">
+            <div class="attic-feature-copy"><div class="panel-label">RESTRICTED COLLECTION / OPEN TO VISITORS</div><h3>The lost-and-found archive</h3><p>Filter through the cabinet's recovered objects. Some have stories. Some have absolutely no explanation.</p><div class="attic-filters" role="group" aria-label="Filter archive objects"><button class="attic-filter selected" data-filter="all">EVERYTHING</button><button class="attic-filter" data-filter="paper">PAPER</button><button class="attic-filter" data-filter="machines">MACHINES</button><button class="attic-filter" data-filter="oddities">ODDITIES</button></div></div>
+            <div class="attic-stamp">PROPERTY<br>OF THE<br>CABINET <b>✳</b></div>
+          </div>
+          <div class="archive-grid" id="archive-grid">
+            <article class="archive-card" data-category="paper"><span>FILE 001 / PAPER</span><b>Unsent postcard</b><p>Addressed to a place that does not have a postcode.</p><small>LAST SEEN: BEHIND A BOOKSHELF</small></article>
+            <article class="archive-card" data-category="machines"><span>FILE 002 / MACHINES</span><b>Dial-up modem (retired)</b><p>It makes noises that suggest it is trying to contact space.</p><small>LAST SEEN: THE BASEMENT</small></article>
+            <article class="archive-card" data-category="oddities"><span>FILE 003 / ODDITIES</span><b>Single blue button</b><p>No label. No matching button. Nobody remembers ordering it.</p><small>LAST SEEN: EVERYWHERE</small></article>
+            <article class="archive-card" data-category="paper"><span>FILE 004 / PAPER</span><b>Map of a place called Here</b><p>The map is just a very large arrow pointing down.</p><small>LAST SEEN: THE LOBBY</small></article>
+            <article class="archive-card" data-category="machines"><span>FILE 005 / MACHINES</span><b>Keyboard with one extra key</b><p>The mysterious key is labelled “perhaps”.</p><small>LAST SEEN: WORKSHOP 3B</small></article>
+            <article class="archive-card" data-category="oddities"><span>FILE 006 / ODDITIES</span><b>Jar of spare Tuesdays</b><p>Handle with care. The contents are calendar-adjacent.</p><small>LAST SEEN: TIME DESK</small></article>
+            <article class="archive-card" data-category="paper"><span>FILE 007 / PAPER</span><b>Receipt for one moon</b><p>Paid in exact change. No refunds after orbit.</p><small>LAST SEEN: OBSERVATORY</small></article>
+            <article class="archive-card" data-category="machines"><span>FILE 008 / MACHINES</span><b>Very small server rack</b><p>Hosts one text file and a surprisingly large amount of pride.</p><small>LAST SEEN: SERVER CUPBOARD</small></article>
+            <article class="archive-card" data-category="oddities"><span>FILE 009 / ODDITIES</span><b>Unusually confident pebble</b><p>Has been promoted to assistant curator.</p><small>LAST SEEN: THE FRONT DESK</small></article>
+          </div>
+          <div class="key-hunt">
+            <div><div class="panel-label">CABINET SIDE QUEST / OPTIONAL BUT SATISFYING</div><h3>Find the five tiny stars.</h3><p>Somewhere around the website, five little brass keys are hiding in plain sight. Click them when you spot them.</p></div>
+            <div class="key-hunt-count"><strong id="secret-count">0 / 5</strong><span>KEYS FOUND</span><div class="key-hunt-progress"><i id="secret-progress"></i></div><button class="reset-link" id="secret-reset">RESET THE HUNT ↻</button></div>
+          </div>
         </div>
       </section>
 
