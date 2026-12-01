@@ -130,17 +130,20 @@
   const finishClick = () => {
     clearInterval(clickInterval);
     clickRunning = false;
-    clickButton.disabled = false;
     clickButton.textContent = "TRY AGAIN";
     $("#click-feedback").textContent = "Time! You managed " + clickCount + " clicks. " + (clickCount >= 50 ? "Your mouse is a blur." : clickCount >= 25 ? "A respectable clicking performance." : "A warm-up round, perhaps?");
     $("#click-timer-bar").style.width = "0%";
   };
   clickButton.addEventListener("click", () => {
-    clickCount = 0; clickTime = 10; clickRunning = true;
+    if (clickRunning) {
+      clickCount++;
+      renderClick();
+      return;
+    }
+    clickCount = 1; clickTime = 10; clickRunning = true;
     renderClick();
-    clickButton.disabled = true;
-    clickButton.textContent = "GO GO GO!";
-    $("#click-feedback").textContent = "Click the big button as many times as you can!";
+    clickButton.textContent = "CLICK!";
+    $("#click-feedback").textContent = "Keep clicking this button until time runs out!";
     $("#click-timer-bar").style.width = "100%";
     const started = Date.now();
     clickInterval = setInterval(() => {
@@ -149,17 +152,7 @@
       if (clickTime <= 0) finishClick();
     }, 50);
   });
-  clickButton.addEventListener("click", () => {});
-  // The same button starts the round; a second target receives clicks while the round is active.
-  const clickDisplay = $("#click-count").parentElement;
-  clickDisplay.setAttribute("role", "button");
-  clickDisplay.setAttribute("tabindex", "0");
-  clickDisplay.setAttribute("aria-label", "Click here to increase your score during the challenge");
-  const countClick = () => { if (clickRunning) { clickCount++; renderClick(); } };
-  clickDisplay.addEventListener("click", countClick);
-  clickDisplay.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); countClick(); } });
-  $("#click-feedback").textContent = "Press start, then click the number to score.";
-  // A large clickable number is the target; start control is separate.
+  $("#click-feedback").textContent = "Press the button to start. It becomes the click target.";
 
   // Game 004: sequence memory.
   const pads = $$("[data-pad]");
@@ -562,6 +555,279 @@
     toast("The key hunt has been reset.");
   });
   renderSecrets();
+
+  // Cabinet Desktop 98: a contained desktop with local Notepad and a calculator.
+  const desktopWorkspace = $("#desktop-workspace");
+  const desktopWindows = $(".desktop-window");
+  const openDesktopWindow = id => {
+    const target = $("#" + id);
+    if (!target) return;
+    desktopWindows.forEach(win => { if (win !== target) win.hidden = true; });
+    target.hidden = false;
+    $("#desktop-start-menu").hidden = true;
+  };
+  $("[data-window]").forEach(button => button.addEventListener("click", () => openDesktopWindow(button.dataset.window)));
+  $("[data-close]").forEach(button => button.addEventListener("click", () => {
+    const target = $("#" + button.dataset.close);
+    if (target) target.hidden = true;
+  }));
+  $("#desktop-start").addEventListener("click", () => {
+    const menu = $("#desktop-start-menu");
+    menu.hidden = !menu.hidden;
+  });
+  desktopWorkspace.addEventListener("click", event => {
+    if (event.target === desktopWorkspace) desktopWindows.forEach(win => { win.hidden = true; });
+  });
+  const updateDesktopClock = () => {
+    const value = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    $("#desktop-time").textContent = value;
+    $("#desktop-task-clock").textContent = value;
+  };
+  updateDesktopClock();
+  setInterval(updateDesktopClock, 1000);
+
+  const desktopNotes = $("#desktop-notes");
+  try { desktopNotes.value = localStorage.getItem("cabinet-desktop-notes") || ""; } catch (_) {}
+  $("#notes-save").addEventListener("click", () => {
+    try {
+      localStorage.setItem("cabinet-desktop-notes", desktopNotes.value);
+      $("#notes-status").textContent = "SAVED TO THIS BROWSER";
+      toast("Notepad saved locally.");
+    } catch (_) {
+      $("#notes-status").textContent = "COULD NOT SAVE";
+      toast("This browser could not save your note.");
+    }
+  });
+  desktopNotes.addEventListener("input", () => { $("#notes-status").textContent = "UNSAVED CHANGES"; });
+
+  let calcCurrent = "0", calcStored = null, calcOperator = null, calcFresh = true;
+  const calcDisplay = $("#calculator-display");
+  const renderCalculator = () => { calcDisplay.textContent = calcCurrent.length > 13 ? Number(calcCurrent).toPrecision(8) : calcCurrent; };
+  const calculate = (left, right, operator) => {
+    if (operator === "+") return left + right;
+    if (operator === "-") return left - right;
+    if (operator === "×") return left * right;
+    if (operator === "÷") return right === 0 ? null : left / right;
+    return right;
+  };
+  $("[data-calc]").forEach(button => button.addEventListener("click", () => {
+    const action = button.dataset.calc;
+    const value = button.dataset.value;
+    if (action === "clear") {
+      calcCurrent = "0"; calcStored = null; calcOperator = null; calcFresh = true;
+    } else if (action === "digit") {
+      if (calcFresh || calcCurrent === "0" || calcCurrent === "ERROR") {
+        calcCurrent = value; calcFresh = false;
+      } else if (calcCurrent.replace("-", "").length < 12) calcCurrent += value;
+    } else if (action === "decimal") {
+      if (calcFresh || calcCurrent === "ERROR") { calcCurrent = "0."; calcFresh = false; }
+      else if (!calcCurrent.includes(".")) calcCurrent += ".";
+    } else if (action === "sign") {
+      if (calcCurrent !== "0" && calcCurrent !== "ERROR") calcCurrent = String(-Number(calcCurrent));
+    } else if (action === "percent") {
+      if (calcCurrent !== "ERROR") calcCurrent = String(Number(calcCurrent) / 100);
+      calcFresh = true;
+    } else if (action === "operator") {
+      if (calcCurrent === "ERROR") return;
+      const current = Number(calcCurrent);
+      if (calcStored !== null && calcOperator && !calcFresh) {
+        const result = calculate(calcStored, current, calcOperator);
+        if (result === null || !Number.isFinite(result)) {
+          calcCurrent = "ERROR"; calcStored = null; calcOperator = null; calcFresh = true; renderCalculator(); return;
+        }
+        calcCurrent = String(Number(result.toPrecision(11)));
+      }
+      calcStored = Number(calcCurrent);
+      calcOperator = value;
+      calcFresh = true;
+    } else if (action === "equals") {
+      if (calcStored !== null && calcOperator && calcCurrent !== "ERROR") {
+        const result = calculate(calcStored, Number(calcCurrent), calcOperator);
+        calcCurrent = result === null || !Number.isFinite(result) ? "ERROR" : String(Number(result.toPrecision(11)));
+        calcStored = null; calcOperator = null; calcFresh = true;
+      }
+    }
+    renderCalculator();
+  }));
+  renderCalculator();
+
+  // The oddity dispenser contains a rotating collection of small facts.
+  const oddities = [
+    ["ANIMAL FACT", "A group of flamingos is called a flamboyance.", "VERY PINK. VERY OFFICIAL."],
+    ["SPACE FACT", "A day on Venus is longer than its year.", "THE CALENDAR IS A LITTLE CONFUSED."],
+    ["COMPUTER FACT", "The QWERTY keyboard layout was designed for mechanical typewriters.", "A LAYOUT WITH A LONG HISTORY."],
+    ["NATURE FACT", "Wombats produce cube-shaped poo.", "NATURE HAS UNUSUAL GEOMETRY."],
+    ["OCEAN FACT", "The blue whale is the largest animal known to have lived.", "A VERY LARGE CUSTOMER."],
+    ["LANGUAGE FACT", "The dot over a lowercase i or j is called a tittle.", "A TINY DOT WITH A PROPER NAME."],
+    ["MATHS FACT", "A googol is 1 followed by 100 zeroes.", "THAT IS A LOT OF POCKET HAMSTERS."],
+    ["SPACE FACT", "Saturn's average density is lower than water's.", "A PLANET WITH FLOATING POTENTIAL."],
+    ["ANIMAL FACT", "Butterflies taste using sensors on their feet.", "A VERY DIFFERENT WAY TO SAMPLE LUNCH."],
+    ["COMPUTER FACT", "The first computer mouse was made of wood.", "A CLASSIC PERIPHERAL."],
+    ["NATURE FACT", "Some bamboo species can grow very quickly under the right conditions.", "PLANTS THAT DO NOT LIKE TO WAIT."],
+    ["GEOGRAPHY FACT", "There are more than 8,000 islands in the Philippines.", "A LOT OF SHORELINES."],
+    ["SCIENCE FACT", "Lightning can heat the air around it to temperatures hotter than the surface of the Sun.", "THE SKY HAS A POWERFUL FLASH."],
+    ["HISTORY FACT", "The first domain name ever registered was symbolics.com in 1985.", "AN EARLY INTERNET ADDRESS."],
+    ["ANIMAL FACT", "Sea otters sometimes hold hands while resting so they do not drift apart.", "A FLOATING FRIENDSHIP ARRANGEMENT."],
+    ["SPACE FACT", "The International Space Station circles Earth roughly every 90 minutes.", "A VERY BUSY ORBIT."],
+    ["COMPUTER FACT", "The first webcam watched a coffee pot at the University of Cambridge.", "THE INTERNET'S FIRST COFFEE WATCH."],
+    ["LANGUAGE FACT", "The ampersand symbol was once taught as part of the alphabet in English schools.", "AND THEN THERE WAS &."],
+    ["NATURE FACT", "A sunflower head is made up of many tiny flowers.", "A FLOWER MADE OF FLOWERS."],
+    ["MATHS FACT", "Zero is an even number.", "A SMALL NUMBER WITH A BIG JOB."]
+  ];
+  let oddityCount = 0;
+  let lastOddityIndex = -1;
+  let oddityHistory = [];
+  try { oddityCount = Number(localStorage.getItem("cabinet-oddity-count") || 0) || 0; } catch (_) {}
+  $("#oddity-count").textContent = String(oddityCount).padStart(3, "0");
+  $("#oddity-dispense").addEventListener("click", () => {
+    let index = Math.floor(Math.random() * oddities.length);
+    if (oddities.length > 1 && index === lastOddityIndex) index = (index + 1) % oddities.length;
+    lastOddityIndex = index;
+    const [category, fact, note] = oddities[index];
+    const ticket = $("#oddity-ticket");
+    ticket.innerHTML = "";
+    const categoryNode = document.createElement("span");
+    categoryNode.textContent = category;
+    const factNode = document.createElement("strong");
+    factNode.textContent = fact;
+    const noteNode = document.createElement("small");
+    noteNode.textContent = note;
+    ticket.append(categoryNode, factNode, noteNode);
+    oddityCount++;
+    $("#oddity-count").textContent = String(oddityCount).padStart(3, "0");
+    try { localStorage.setItem("cabinet-oddity-count", String(oddityCount)); } catch (_) {}
+    oddityHistory.unshift({ category, fact });
+    oddityHistory = oddityHistory.slice(0, 4);
+    const shelf = $("#oddity-history");
+    shelf.innerHTML = "";
+    oddityHistory.forEach(item => {
+      const entry = document.createElement("div");
+      entry.className = "oddity-history-item";
+      const label = document.createElement("span");
+      label.textContent = item.category;
+      const description = document.createElement("b");
+      description.textContent = item.fact;
+      entry.append(label, description);
+      shelf.appendChild(entry);
+    });
+    ticket.classList.remove("ticket-pop");
+    void ticket.offsetWidth;
+    ticket.classList.add("ticket-pop");
+  });
+
+  // Maze generator: randomized depth-first carve, with movement restricted to open passages.
+  const MAZE_SIZE = 15;
+  let mazeGrid = [], mazePlayer = { x: 0, y: 0 }, mazeMoves = 0, mazeStartedAt = null, mazeWon = false, mazeTimer = null;
+  const mazeBoard = $("#maze-board");
+  const mazeExpandedSize = MAZE_SIZE * 2 + 1;
+  const generateMazeData = () => {
+    const visited = Array.from({ length: MAZE_SIZE }, () => Array(MAZE_SIZE).fill(false));
+    const matrix = Array.from({ length: mazeExpandedSize }, () => Array(mazeExpandedSize).fill(1));
+    const stack = [{ x: 0, y: 0 }];
+    visited[0][0] = true;
+    matrix[1][1] = 0;
+    while (stack.length) {
+      const current = stack[stack.length - 1];
+      const options = [[0,-1],[1,0],[0,1],[-1,0]]
+        .map(([dx,dy]) => ({ x: current.x + dx, y: current.y + dy, dx, dy }))
+        .filter(next => next.x >= 0 && next.x < MAZE_SIZE && next.y >= 0 && next.y < MAZE_SIZE && !visited[next.y][next.x]);
+      if (!options.length) { stack.pop(); continue; }
+      const next = options[Math.floor(Math.random() * options.length)];
+      visited[next.y][next.x] = true;
+      matrix[next.y * 2 + 1][next.x * 2 + 1] = 0;
+      matrix[current.y * 2 + 1 + next.dy][current.x * 2 + 1 + next.dx] = 0;
+      stack.push({ x: next.x, y: next.y });
+    }
+    return matrix;
+  };
+  const formatMazeTime = seconds => String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+  const updateMazeTime = () => {
+    const seconds = mazeStartedAt ? Math.floor((Date.now() - mazeStartedAt) / 1000) : 0;
+    $("#maze-time").textContent = formatMazeTime(seconds);
+  };
+  const drawMaze = () => {
+    mazeBoard.innerHTML = "";
+    mazeBoard.style.gridTemplateColumns = "repeat(" + mazeExpandedSize + ", minmax(0, 1fr))";
+    mazeBoard.style.gridTemplateRows = "repeat(" + mazeExpandedSize + ", minmax(0, 1fr))";
+    for (let y = 0; y < mazeExpandedSize; y++) {
+      for (let x = 0; x < mazeExpandedSize; x++) {
+        const tile = document.createElement("div");
+        tile.className = mazeGrid[y][x] ? "maze-tile wall" : "maze-tile floor";
+        if (x === 1 && y === 1) tile.classList.add("maze-start");
+        if (x === mazeExpandedSize - 2 && y === mazeExpandedSize - 2) tile.classList.add("maze-exit");
+        if (x === mazePlayer.x * 2 + 1 && y === mazePlayer.y * 2 + 1) {
+          tile.classList.add("maze-player");
+          tile.textContent = "●";
+          tile.setAttribute("aria-label", "Your position");
+        } else if (x === mazeExpandedSize - 2 && y === mazeExpandedSize - 2) {
+          tile.textContent = "◎";
+          tile.setAttribute("aria-label", "Exit");
+        }
+        mazeBoard.appendChild(tile);
+      }
+    }
+    $("#maze-moves").textContent = mazeMoves;
+  };
+  const resetMazeClock = () => {
+    mazeStartedAt = null;
+    mazeWon = false;
+    clearInterval(mazeTimer);
+    mazeTimer = null;
+    updateMazeTime();
+  };
+  const newMaze = () => {
+    mazeGrid = generateMazeData();
+    mazePlayer = { x: 0, y: 0 };
+    mazeMoves = 0;
+    resetMazeClock();
+    $("#maze-status").textContent = "READY TO EXPLORE";
+    $("#maze-message").textContent = "Your mission: reach the exit.";
+    drawMaze();
+  };
+  const moveMazePlayer = direction => {
+    if (mazeWon) return;
+    const vectors = { up: [0,-1], right: [1,0], down: [0,1], left: [-1,0] };
+    const vector = vectors[direction];
+    if (!vector) return;
+    const nx = mazePlayer.x + vector[0], ny = mazePlayer.y + vector[1];
+    if (nx < 0 || nx >= MAZE_SIZE || ny < 0 || ny >= MAZE_SIZE) return;
+    const betweenX = mazePlayer.x * 2 + 1 + vector[0];
+    const betweenY = mazePlayer.y * 2 + 1 + vector[1];
+    if (mazeGrid[betweenY][betweenX] !== 0) return;
+    mazePlayer = { x: nx, y: ny };
+    mazeMoves++;
+    if (!mazeStartedAt) {
+      mazeStartedAt = Date.now();
+      mazeTimer = setInterval(updateMazeTime, 500);
+    }
+    if (nx === MAZE_SIZE - 1 && ny === MAZE_SIZE - 1) {
+      mazeWon = true;
+      clearInterval(mazeTimer);
+      mazeTimer = null;
+      $("#maze-status").textContent = "EXIT FOUND!";
+      $("#maze-message").textContent = "You escaped in " + mazeMoves + " moves and " + $("#maze-time").textContent + ". Excellent navigation.";
+      toast("Maze escaped! A new maze is waiting.");
+    }
+    drawMaze();
+    updateMazeTime();
+  };
+  $("[data-move]").forEach(button => button.addEventListener("click", () => moveMazePlayer(button.dataset.move)));
+  mazeBoard.addEventListener("keydown", event => {
+    const keys = { ArrowUp: "up", ArrowRight: "right", ArrowDown: "down", ArrowLeft: "left" };
+    if (keys[event.key]) {
+      event.preventDefault();
+      moveMazePlayer(keys[event.key]);
+    }
+  });
+  $("#maze-new").addEventListener("click", newMaze);
+  $("#maze-reset").addEventListener("click", () => {
+    mazePlayer = { x: 0, y: 0 }; mazeMoves = 0; resetMazeClock();
+    $("#maze-status").textContent = "READY TO EXPLORE";
+    $("#maze-message").textContent = "Back to the entrance. Same maze, fresh attempt.";
+    drawMaze();
+    mazeBoard.focus();
+  });
+  newMaze();
 
   console.info("The Internet Cabinet is open. Welcome in.");
 })();

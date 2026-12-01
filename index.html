@@ -32,8 +32,11 @@
       <a href="#workshop" class="nav-link">WORKSHOP <span>03</span></a>
       <a href="#field-notes" class="nav-link">FIELD NOTES <span>04</span></a>
       <a href="#museum" class="nav-link">MUSEUM <span>05</span></a>
+      <a href="#dispenser" class="nav-link">ODDITIES <span>05½</span></a>
       <a href="#observatory" class="nav-link">OBSERVATORY <span>06</span></a>
+      <a href="#retro-desktop" class="nav-link">DESKTOP <span>07</span></a>
       <a href="#directory" class="nav-link">DIRECTORY <span>08</span></a>
+      <a href="#maze" class="nav-link">MAZE <span>11</span></a>
       <a href="#attic" class="nav-link">ATTIC <span>09</span></a>
       <a href="#guestbook" class="nav-link">GUESTBOOK <span>10</span></a>
     </nav>
@@ -89,7 +92,7 @@
       <section class="departments content-wrap section-anchor" id="departments">
         <div class="section-heading">
           <div><div class="section-kicker">01 / PICK A DOOR</div><h2>The departments<span class="period">.</span></h2></div>
-          <p>Nine highly official departments. Zero actual paperwork.</p>
+          <p>Eleven highly official departments. Zero actual paperwork.</p>
         </div>
         <div class="department-grid">
           <a class="department-card card-orange" href="#arcade"><div class="card-index">DEPT. 001</div><div class="department-icon">▣</div><h3>The Arcade</h3><p>Games of questionable importance. High scores of questionable legitimacy.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
@@ -101,6 +104,8 @@
           <a class="department-card card-blue" href="#museum"><div class="card-index">DEPT. 007</div><div class="department-icon">⌛</div><h3>Internet Museum</h3><p>Walk through the inventions and milestones that built the web.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
           <a class="department-card card-green" href="#observatory"><div class="card-index">DEPT. 008</div><div class="department-icon">◎</div><h3>The Observatory</h3><p>Watch clocks around the world and keep an eye on time itself.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
           <a class="department-card card-yellow" href="#attic"><div class="card-index">DEPT. 009</div><div class="department-icon">⌂</div><h3>The Attic</h3><p>Old files, odd objects, and five tiny keys to hunt down.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-blue" href="#retro-desktop"><div class="card-index">DEPT. 010</div><div class="department-icon">▣</div><h3>Desktop 98</h3><p>A tiny computer inside your computer. It has a notepad and calculator.</p><span class="card-bottom">BOOT THE DESKTOP <b>↗</b></span></a>
+          <a class="department-card card-green" href="#maze"><div class="card-index">DEPT. 011</div><div class="department-icon">⌗</div><h3>The Maze</h3><p>A new maze every time. Find the exit without walking through walls.</p><span class="card-bottom">ENTER THE MAZE <b>↗</b></span></a>
         </div>
       </section>
 
@@ -253,6 +258,12 @@
         <div class="museum-footer-note">THE EXHIBITION IS INCOMPLETE. THE INTERNET IS VERY LARGE.</div>
       </section>
 
+      <section class="dispenser-section content-wrap section-anchor" id="dispenser">
+        <div class="section-heading"><div><div class="section-kicker">BONUS / ONE RANDOM OBJECT, PLEASE</div><h2>The oddity dispenser<span class="period">.</span></h2></div><p>Turn the crank. Receive a small piece of useless knowledge.</p></div>
+        <div class="dispenser-machine"><div class="dispenser-header"><span>THE CABINET DISPENSING COMPANY</span><span>EST. 19??</span></div><div class="dispenser-window"><div class="dispenser-orbit">✳</div><div class="dispenser-ticket" id="oddity-ticket"><span>YOUR NEXT ODDITY</span><strong>PRESS THE BUTTON</strong><small>ONE FACT. ZERO CONSEQUENCES.</small></div></div><div class="dispenser-controls"><button class="dispenser-button" id="oddity-dispense">DISPENSE ONE ↘</button><div class="dispenser-counter"><strong id="oddity-count">000</strong><span>ITEMS DISPENSED</span></div></div><div class="dispenser-foot">PLEASE DO NOT SHAKE THE MACHINE · NO REFUNDS · NO COINS REQUIRED</div></div>
+        <div class="oddity-shelf"><div class="panel-label">RECENTLY DISPENSED</div><div id="oddity-history" class="oddity-history"><span class="empty-book">Nothing yet. The machine is waiting.</span></div></div>
+      </section>
+
       <section class="big-quote"><div class="quote-mark">“</div><blockquote>The internet is a series of rooms, and someone forgot to label half the doors.</blockquote><span>— THE CABINET CURATOR, PROBABLY</span></section>
 
       <section class="observatory-section section-anchor" id="observatory">
@@ -277,6 +288,46 @@
         </div>
       </section>
 
+      <section class="retro-desktop-section section-anchor" id="retro-desktop">
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div><div class="section-kicker">07 / A COMPUTER WITHIN A COMPUTER</div><h2>Desktop 98<span class="period">.</span></h2></div>
+            <p>Boot sequence complete. Please do not feed the floppy drive.</p>
+          </div>
+          <div class="desktop-frame">
+            <div class="desktop-menubar"><span>▣ CABINET DESKTOP 98</span><span>LOCAL SESSION · <b id="desktop-time">--:--</b></span></div>
+            <div class="desktop-workspace" id="desktop-workspace">
+              <button class="desktop-icon" data-window="notes-window"><span class="desktop-icon-art">▤</span><span>NOTEPAD</span></button>
+              <button class="desktop-icon" data-window="calculator-window"><span class="desktop-icon-art">▦</span><span>CALCULATOR</span></button>
+              <button class="desktop-icon" data-window="about-window"><span class="desktop-icon-art">ⓘ</span><span>ABOUT.EXE</span></button>
+              <div class="desktop-window" id="notes-window" hidden>
+                <div class="window-title"><span>▤ UNTITLED - NOTEPAD</span><button class="window-close" data-close="notes-window" aria-label="Close Notepad">×</button></div>
+                <textarea id="desktop-notes" spellcheck="false" placeholder="Type your notes here... This little notepad saves only in this browser."></textarea>
+                <div class="window-footer"><span id="notes-status">READY</span><button id="notes-save">SAVE NOTE</button></div>
+              </div>
+              <div class="desktop-window calculator-window" id="calculator-window" hidden>
+                <div class="window-title"><span>▦ CALCULATOR</span><button class="window-close" data-close="calculator-window" aria-label="Close Calculator">×</button></div>
+                <output class="calculator-display" id="calculator-display">0</output>
+                <div class="calculator-keys">
+                  <button data-calc="clear">C</button><button data-calc="sign">±</button><button data-calc="percent">%</button><button data-calc="operator" data-value="÷">÷</button>
+                  <button data-calc="digit" data-value="7">7</button><button data-calc="digit" data-value="8">8</button><button data-calc="digit" data-value="9">9</button><button data-calc="operator" data-value="×">×</button>
+                  <button data-calc="digit" data-value="4">4</button><button data-calc="digit" data-value="5">5</button><button data-calc="digit" data-value="6">6</button><button data-calc="operator" data-value="-">−</button>
+                  <button data-calc="digit" data-value="1">1</button><button data-calc="digit" data-value="2">2</button><button data-calc="digit" data-value="3">3</button><button data-calc="operator" data-value="+">+</button>
+                  <button class="calc-zero" data-calc="digit" data-value="0">0</button><button data-calc="decimal">.</button><button class="calc-equals" data-calc="equals">=</button>
+                </div>
+              </div>
+              <div class="desktop-window about-window" id="about-window" hidden>
+                <div class="window-title"><span>ⓘ ABOUT THE CABINET</span><button class="window-close" data-close="about-window" aria-label="Close About">×</button></div>
+                <div class="about-app-content"><div class="about-app-logo">IC<span>✳</span></div><h3>The Internet Cabinet</h3><p>Cabinet Desktop 98, version 1.0</p><p>A pretend desktop running inside a real browser. No files outside this page are accessed.</p><button data-close="about-window">GOT IT</button></div>
+              </div>
+            </div>
+            <div class="desktop-taskbar"><button id="desktop-start">✳ START</button><span class="taskbar-divider"></span><span class="taskbar-caption">THE INTERNET CABINET</span><span class="taskbar-spacer"></span><span id="desktop-task-clock">--:--</span></div>
+            <div class="desktop-start-menu" id="desktop-start-menu" hidden><div class="start-menu-title">CABINET 98</div><button data-window="about-window">ⓘ About Cabinet Desktop</button><button data-window="notes-window">▤ Open Notepad</button><button data-window="calculator-window">▦ Open Calculator</button><div class="start-menu-foot">IT IS SAFE TO CLICK THINGS</div></div>
+          </div>
+          <p class="desktop-caption">This is a contained web toy. It cannot browse your computer, open real files, or run system commands.</p>
+        </div>
+      </section>
+
       <section class="directory-section content-wrap section-anchor" id="directory">
         <div class="section-heading">
           <div><div class="section-kicker">08 / YOU ARE HERE</div><h2>The directory<span class="period">.</span></h2></div>
@@ -284,9 +335,9 @@
         </div>
         <div class="directory-layout">
           <div class="directory-map"><div class="map-title">CABINET FLOOR PLAN <span>NOT TO SCALE</span></div><div class="map-building">
-            <a href="#top" class="map-room room-home">LOBBY<small>00</small></a><a href="#arcade" class="map-room room-arcade">ARCADE<small>01</small></a><a href="#workshop" class="map-room room-workshop">WORKSHOP<small>02</small></a><a href="#field-notes" class="map-room room-field">FIELD NOTES<small>03</small></a><a href="#pixel-room" class="map-room room-pixel">PIXEL ROOM<small>04</small></a><a href="#guestbook" class="map-room room-guest">GUESTBOOK<small>05</small></a><div class="map-hall">MAIN HALLWAY ↔</div>
+            <a href="#top" class="map-room room-home">LOBBY<small>00</small></a><a href="#arcade" class="map-room room-arcade">ARCADE<small>01</small></a><a href="#workshop" class="map-room room-workshop">WORKSHOP<small>02</small></a><a href="#field-notes" class="map-room room-field">FIELD NOTES<small>03</small></a><a href="#pixel-room" class="map-room room-pixel">PIXEL ROOM<small>04</small></a><a href="#guestbook" class="map-room room-guest">GUESTBOOK<small>05</small></a><a href="#retro-desktop" class="map-room room-desktop">DESKTOP<small>07</small></a><a href="#maze" class="map-room room-maze">MAZE<small>11</small></a><div class="map-hall">MAIN HALLWAY ↔</div>
           </div><div class="map-legend"><span><i class="legend-orange"></i> PLAY</span><span><i class="legend-blue"></i> EXPERIMENT</span><span><i class="legend-green"></i> LEARN</span><span><i class="legend-purple"></i> CREATE</span></div></div>
-          <div class="directory-list"><div class="directory-item"><span>00</span><div><b>Main lobby</b><small>The beginning of the beginning</small></div><a href="#top">↗</a></div><div class="directory-item"><span>01</span><div><b>The arcade</b><small>Games, scores, and questionable skill</small></div><a href="#arcade">↗</a></div><div class="directory-item"><span>02</span><div><b>The workshop</b><small>Generators, timers, and terminal tricks</small></div><a href="#workshop">↗</a></div><div class="directory-item"><span>03</span><div><b>Field notes</b><small>Interesting things from outside</small></div><a href="#field-notes">↗</a></div><div class="directory-item"><span>04</span><div><b>Pixel room</b><small>Make pixel art and download it</small></div><a href="#pixel-room">↗</a></div><div class="directory-item"><span>05</span><div><b>Guestbook</b><small>Leave a message on this device</small></div><a href="#guestbook">↗</a></div><div class="directory-item"><span>06</span><div><b>Internet museum</b><small>A timeline of the web</small></div><a href="#museum">↗</a></div><div class="directory-item"><span>07</span><div><b>The observatory</b><small>Live world clocks and calendar progress</small></div><a href="#observatory">↗</a></div><div class="directory-item"><span>08</span><div><b>The attic</b><small>Lost objects and hidden keys</small></div><a href="#attic">↗</a></div></div>
+          <div class="directory-list"><div class="directory-item"><span>00</span><div><b>Main lobby</b><small>The beginning of the beginning</small></div><a href="#top">↗</a></div><div class="directory-item"><span>01</span><div><b>The arcade</b><small>Games, scores, and questionable skill</small></div><a href="#arcade">↗</a></div><div class="directory-item"><span>02</span><div><b>The workshop</b><small>Generators, timers, and terminal tricks</small></div><a href="#workshop">↗</a></div><div class="directory-item"><span>03</span><div><b>Field notes</b><small>Interesting things from outside</small></div><a href="#field-notes">↗</a></div><div class="directory-item"><span>04</span><div><b>Pixel room</b><small>Make pixel art and download it</small></div><a href="#pixel-room">↗</a></div><div class="directory-item"><span>05</span><div><b>Guestbook</b><small>Leave a message on this device</small></div><a href="#guestbook">↗</a></div><div class="directory-item"><span>06</span><div><b>Internet museum</b><small>A timeline of the web</small></div><a href="#museum">↗</a></div><div class="directory-item"><span>07</span><div><b>The observatory</b><small>Live world clocks and calendar progress</small></div><a href="#observatory">↗</a></div><div class="directory-item"><span>08</span><div><b>The attic</b><small>Lost objects and hidden keys</small></div><a href="#attic">↗</a></div><div class="directory-item"><span>09</span><div><b>Oddity dispenser</b><small>Random facts from the machine</small></div><a href="#dispenser">↗</a></div><div class="directory-item"><span>10</span><div><b>Desktop 98</b><small>A tiny computer with tiny apps</small></div><a href="#retro-desktop">↗</a></div><div class="directory-item"><span>11</span><div><b>The maze</b><small>Randomly generated labyrinths</small></div><a href="#maze">↗</a></div></div>
         </div>
       </section>
 
@@ -325,13 +376,26 @@
         </div>
       </section>
 
+      <section class="maze-section section-anchor" id="maze">
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div><div class="section-kicker">11 / GET YOUR BEARINGS</div><h2>The maze<span class="period">.</span></h2></div>
+            <p>Every maze is generated in your browser. There is always a way out.</p>
+          </div>
+          <div class="maze-layout">
+            <div class="maze-board-wrap"><div class="maze-topline"><span>MAZE GENERATOR 1.0</span><span id="maze-status">READY TO EXPLORE</span></div><div class="maze-board" id="maze-board" role="grid" tabindex="0" aria-label="Generated maze. Use arrow keys to move."></div><div class="maze-legend"><span>● YOU</span><span>◎ EXIT</span><span>■ WALL</span></div></div>
+            <div class="maze-controls"><div class="panel-label">NAVIGATION CONSOLE</div><h3>Find your<br>way out.</h3><p>Use the arrow keys while the maze is focused, or the directional buttons. Walls are solid. The exit is at the bottom-right.</p><div class="maze-pad"><span></span><button data-move="up" aria-label="Move up">↑</button><span></span><button data-move="left" aria-label="Move left">←</button><button data-move="down" aria-label="Move down">↓</button><button data-move="right" aria-label="Move right">→</button></div><div class="maze-stats"><span>MOVES <b id="maze-moves">0</b></span><span>TIME <b id="maze-time">00:00</b></span></div><button class="button button-dark" id="maze-new">GENERATE NEW MAZE ↻</button><button class="button button-outline" id="maze-reset">RESET THIS MAZE</button><p class="tiny-note" id="maze-message" aria-live="polite">Your mission: reach the exit.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section class="last-stop content-wrap">
         <div class="last-stop-card"><div class="last-stop-stars">✳ ✦ ✳</div><div class="section-kicker">YOU HAVE REACHED THE CURRENT END</div><h2>Wait. Did you<br>see <em>everything?</em></h2><p>There are probably things you missed. There are definitely things we forgot to put here. That's the magic of a very large website.</p><a class="button button-primary" href="#top">BACK TO THE TOP ↑</a><div class="last-stop-label">END OF PAGE <span>FOR NOW</span></div></div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">IC<span>✳</span></span><span class="brand-copy"><strong>THE INTERNET CABINET</strong><small>EST. SOMEWHERE ON THE INTERNET</small></span></a><p>A small corner of the web with an unreasonable amount of corners.</p><div class="footer-links"><a href="#top">HOME</a><a href="#directory">DIRECTORY</a><a href="#guestbook">GUESTBOOK</a><a href="#workshop">TOOLS</a></div></div>
+      <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">IC<span>✳</span></span><span class="brand-copy"><strong>THE INTERNET CABINET</strong><small>EST. SOMEWHERE ON THE INTERNET</small></span></a><p>A small corner of the web with an unreasonable amount of corners.</p><div class="footer-links"><a href="#top">HOME</a><a href="#directory">DIRECTORY</a><a href="#museum">MUSEUM</a><a href="#retro-desktop">DESKTOP 98</a><a href="#maze">MAZE</a><a href="#guestbook">GUESTBOOK</a><a href="#workshop">TOOLS</a></div></div>
       <div class="footer-bottom"><span>© <span id="year"></span> THE INTERNET CABINET. MADE OF BITS.</span><span>BUILT WITH HTML · CSS · JAVASCRIPT</span><a href="#top">RETURN TO TOP ↑</a></div>
     </footer>
   </div>
