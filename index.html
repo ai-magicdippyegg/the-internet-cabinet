@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee8d9">
+  <meta name="description" content="A ridiculously large digital cabinet of curiosities, tiny games, experiments, and useful nonsense.">
+  <title>The Internet Cabinet — A suspiciously large collection of things</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the actual website</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="The Internet Cabinet home">
+        <span class="brand-mark">IC<span>✳</span></span>
+        <span class="brand-copy"><strong>THE INTERNET CABINET</strong><small>EST. SOMEWHERE ON THE INTERNET</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-indicator"><i></i> EVERYTHING IS MOSTLY OPERATIONAL</span>
+        <button class="icon-button" id="theme-toggle" type="button" title="Change colour theme" aria-label="Change colour theme">◐</button>
+        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENU ☰</button>
+      </div>
+    </header>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#top" class="nav-link active">HOME <span>00</span></a>
+      <a href="#departments" class="nav-link">DEPARTMENTS <span>01</span></a>
+      <a href="#arcade" class="nav-link">ARCADE <span>02</span></a>
+      <a href="#workshop" class="nav-link">WORKSHOP <span>03</span></a>
+      <a href="#field-notes" class="nav-link">FIELD NOTES <span>04</span></a>
+      <a href="#directory" class="nav-link">DIRECTORY <span>05</span></a>
+      <a href="#guestbook" class="nav-link">GUESTBOOK <span>06</span></a>
+    </nav>
+
+    <main id="main">
+      <section class="hero section-anchor" id="top">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> WELCOME, INTERNET EXPLORER <span class="eyebrow-stamp">NOT THE BROWSER</span></div>
+            <h1>A BIG PLACE<br>FOR <em>SMALL</em><br>DISCOVERIES<span class="period">.</span></h1>
+            <p class="hero-lede">A sprawling digital cabinet filled with tiny experiments, strange facts, unnecessary buttons, playable distractions, and other things that probably didn't need to exist.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#departments">OPEN THE CABINET <span>↘</span></a>
+              <button class="button button-secondary" id="surprise-me">SURPRISE ME <span>✳</span></button>
+            </div>
+            <div class="hero-meta"><span>✳ NO ACCOUNT REQUIRED</span><span>✳ NO ADS</span><span>✳ JUST HTML, CSS & JS</span></div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a cabinet full of curiosities">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="sunburst">✳</div>
+            <div class="cabinet">
+              <div class="cabinet-top"><span>THE CABINET</span><span>VOL. 001</span></div>
+              <div class="cabinet-drawer drawer-a"><b>01</b><span>ODD THINGS</span><i>✳</i></div>
+              <div class="cabinet-drawer drawer-b"><b>02</b><span>SMALL GAMES</span><i>◈</i></div>
+              <div class="cabinet-drawer drawer-c"><b>03</b><span>USEFUL NONSENSE</span><i>⌘</i></div>
+              <div class="cabinet-drawer drawer-d"><b>04</b><span>UNKNOWN</span><i>?</i></div>
+              <div class="cabinet-feet"><i></i><i></i></div>
+            </div>
+            <div class="floating-note note-top">100% INTERNET<br>GOBLIN APPROVED</div>
+            <div class="floating-note note-bottom">OPEN A DRAWER<br>ANY DRAWER ↗</div>
+            <div class="hero-star star-a">✳</div><div class="hero-star star-b">✴</div>
+          </div>
+        </div>
+        <div class="ticker" aria-label="Site announcements"><div class="ticker-track"><span>WELCOME TO THE CABINET</span><b>✳</b><span>PLEASE KEEP YOUR HANDS INSIDE THE INTERNET</span><b>✳</b><span>NEW THINGS ARE HIDING EVERYWHERE</span><b>✳</b><span>WELCOME TO THE CABINET</span><b>✳</b><span>PLEASE KEEP YOUR HANDS INSIDE THE INTERNET</span><b>✳</b></div></div>
+      </section>
+
+      <section class="status-strip" aria-label="Cabinet status">
+        <div><span class="status-label">LOCAL TIME</span><strong id="live-clock">--:--:--</strong></div>
+        <div><span class="status-label">CABINET STATUS</span><strong><i class="status-dot"></i> OPEN FOR EXPLORATION</strong></div>
+        <div><span class="status-label">THINGS TO DISCOVER</span><strong>∞ <small>(PROBABLY)</small></strong></div>
+        <div><span class="status-label">YOUR VISIT</span><strong id="visit-counter">VISITOR #001</strong></div>
+      </section>
+
+      <section class="intro-section content-wrap">
+        <div class="section-kicker">A NOTE FROM THE CURATOR <span>— PLEASE READ, OR DON'T</span></div>
+        <div class="intro-columns">
+          <h2>It started with<br><em>one button.</em></h2>
+          <div><p>Then somebody added another button. Then a drawer. Then a whole department. Now we're here, and frankly, nobody knows where the building ends.</p><p>This place is an intentionally overgrown collection of web experiments. Click things. Explore the rooms. Break absolutely nothing important.</p><a class="text-link" href="#field-notes">READ THE FIELD NOTES <span>↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="departments content-wrap section-anchor" id="departments">
+        <div class="section-heading">
+          <div><div class="section-kicker">01 / PICK A DOOR</div><h2>The departments<span class="period">.</span></h2></div>
+          <p>Seven highly official departments. Zero actual paperwork.</p>
+        </div>
+        <div class="department-grid">
+          <a class="department-card card-orange" href="#arcade"><div class="card-index">DEPT. 001</div><div class="department-icon">▣</div><h3>The Arcade</h3><p>Games of questionable importance. High scores of questionable legitimacy.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-blue" href="#workshop"><div class="card-index">DEPT. 002</div><div class="department-icon">⌘</div><h3>The Workshop</h3><p>Build things, generate things, and press buttons that do things.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-green" href="#field-notes"><div class="card-index">DEPT. 003</div><div class="department-icon">✳</div><h3>Curiosity Lab</h3><p>Facts, oddities, tiny discoveries, and suspiciously specific knowledge.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-purple" href="#directory"><div class="card-index">DEPT. 004</div><div class="department-icon">▤</div><h3>The Directory</h3><p>A map of the building. Because wandering aimlessly is tiring.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-yellow" href="#pixel-room"><div class="card-index">DEPT. 005</div><div class="department-icon">▦</div><h3>Pixel Room</h3><p>A tiny canvas for making extremely tiny pieces of art.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+          <a class="department-card card-pink" href="#guestbook"><div class="card-index">DEPT. 006</div><div class="department-icon">✎</div><h3>The Guestbook</h3><p>Leave a note for future visitors. It stays on this device.</p><span class="card-bottom">ENTER DEPARTMENT <b>↗</b></span></a>
+        </div>
+      </section>
+
+      <section class="feature-banner">
+        <div class="feature-banner-inner"><div class="feature-symbol">✳</div><div><div class="section-kicker">A VERY IMPORTANT ANNOUNCEMENT</div><h2>There is no final level.<br>There is only <em>more website.</em></h2></div><div class="banner-doodle">↘</div></div>
+      </section>
+
+      <section class="arcade-section content-wrap section-anchor" id="arcade">
+        <div class="section-heading">
+          <div><div class="section-kicker">02 / INSERT IMAGINARY COIN</div><h2>The arcade<span class="period">.</span></h2></div>
+          <p>Small games. Big distractions. Your browser is the console.</p>
+        </div>
+        <div class="arcade-grid">
+          <article class="game-card game-guess">
+            <div class="game-topline"><span>GAME 001</span><span class="game-tag">BRAIN / LUCK</span></div><div class="game-illustration guess-art">?</div>
+            <h3>Number goblin</h3><p>I'm thinking of a number between 1 and 100. Guess it. Outsmart the goblin.</p>
+            <div class="guess-controls"><input type="number" id="guess-input" min="1" max="100" placeholder="Your guess" aria-label="Your guess"><button class="small-button" id="guess-submit">GUESS ↗</button></div>
+            <p class="game-feedback" id="guess-feedback" aria-live="polite">The goblin is thinking...</p><button class="reset-link" id="guess-reset">RESET GAME ↻</button>
+          </article>
+          <article class="game-card game-rps">
+            <div class="game-topline"><span>GAME 002</span><span class="game-tag">CLASSIC</span></div><div class="game-illustration rps-art">✊ ✋ ✌</div>
+            <h3>Rock, paper, scissors</h3><p>A timeless battle of wits. The computer has absolutely no strategy. Probably.</p>
+            <div class="rps-controls"><button data-rps="rock" aria-label="Choose rock">✊</button><button data-rps="paper" aria-label="Choose paper">✋</button><button data-rps="scissors" aria-label="Choose scissors">✌</button></div>
+            <p class="game-feedback" id="rps-feedback" aria-live="polite">Make your move.</p><div class="score-row"><span>YOU <b id="rps-you">0</b></span><span>DRAW <b id="rps-draw">0</b></span><span>CPU <b id="rps-cpu">0</b></span></div>
+          </article>
+          <article class="game-card game-click">
+            <div class="game-topline"><span>GAME 003</span><span class="game-tag">SPEED</span></div><div class="game-illustration click-art">✹</div>
+            <h3>The clicknasium</h3><p>Ten seconds. One button. How many clicks can you achieve? This is your moment.</p>
+            <div class="click-display"><strong id="click-count">0</strong><span>CLICKS</span></div>
+            <button class="click-button" id="click-start">START THE TEN SECONDS</button><div class="game-feedback" id="click-feedback" aria-live="polite">Ready when you are.</div><div class="timer-bar"><i id="click-timer-bar"></i></div>
+          </article>
+          <article class="game-card game-memory">
+            <div class="game-topline"><span>GAME 004</span><span class="game-tag">MEMORY</span></div><div class="game-illustration memory-art">▦</div>
+            <h3>Pattern keeper</h3><p>Watch the sequence, then repeat it. The pattern gets longer every round.</p>
+            <div class="memory-board"><button data-pad="0" aria-label="Pad 1"></button><button data-pad="1" aria-label="Pad 2"></button><button data-pad="2" aria-label="Pad 3"></button><button data-pad="3" aria-label="Pad 4"></button></div>
+            <p class="game-feedback" id="memory-feedback" aria-live="polite">Press START to begin.</p><button class="small-button" id="memory-start">START PATTERN ↗</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="workshop-section section-anchor" id="workshop">
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div><div class="section-kicker">03 / SCIENCE, PROBABLY</div><h2>The workshop<span class="period">.</span></h2></div>
+            <p>Tools that solve problems you may or may not have.</p>
+          </div>
+          <div class="workshop-grid">
+            <article class="tool-panel">
+              <div class="panel-heading"><span class="panel-icon">✳</span><div><div class="panel-label">TOOL 001</div><h3>Excuse generator</h3></div><span class="panel-status">VERY SCIENTIFIC</span></div>
+              <p>Need a totally reasonable explanation? The Department of Convenient Explanations has you covered.</p>
+              <div class="generated-output" id="excuse-output">The printer is currently negotiating with the paper.</div>
+              <button class="button button-dark" id="excuse-generate">GENERATE AN EXCUSE ↻</button>
+            </article>
+            <article class="tool-panel">
+              <div class="panel-heading"><span class="panel-icon">⌁</span><div><div class="panel-label">TOOL 002</div><h3>Colour laboratory</h3></div><span class="panel-status">RGB CERTIFIED</span></div>
+              <p>Find a colour. The laboratory will provide a name, a hex code, and an approximation of its personality.</p>
+              <div class="colour-output"><div class="colour-swatch" id="colour-swatch"></div><div><strong id="colour-name">Cabinet Blue</strong><code id="colour-hex">#385D73</code></div></div>
+              <button class="button button-dark" id="colour-generate">MIX A NEW COLOUR ↻</button>
+            </article>
+            <article class="tool-panel">
+              <div class="panel-heading"><span class="panel-icon">⌗</span><div><div class="panel-label">TOOL 003</div><h3>Useless unit converter</h3></div><span class="panel-status">NO SI UNITS</span></div>
+              <p>Convert between perfectly made-up units. Essential for absolutely no known industry.</p>
+              <label class="field-label" for="unit-input">HOW MANY BANANAS?</label><input class="wide-input" id="unit-input" type="number" min="0" step="any" value="3">
+              <div class="conversion-result" id="unit-result">3 bananas = 12 pocket hamsters</div>
+              <p class="tiny-note">1 banana = 4 pocket hamsters. Please do not ask why.</p>
+            </article>
+            <article class="tool-panel">
+              <div class="panel-heading"><span class="panel-icon">◷</span><div><div class="panel-label">TOOL 004</div><h3>Very important timer</h3></div><span class="panel-status">TIME IS REAL</span></div>
+              <p>Set a timer for a task. Or for staring at this timer. We don't judge.</p>
+              <div class="timer-readout" id="timer-readout">01:00</div>
+              <div class="timer-presets"><button data-seconds="30">30 SEC</button><button data-seconds="60" class="selected">1 MIN</button><button data-seconds="300">5 MIN</button></div>
+              <div class="timer-controls"><button class="button button-dark" id="timer-start">START</button><button class="button button-outline" id="timer-reset">RESET</button></div>
+              <p class="tiny-note" id="timer-feedback" aria-live="polite">A minute of your time, please.</p>
+            </article>
+            <article class="tool-panel terminal-panel">
+              <div class="panel-heading"><span class="panel-icon">>_</span><div><div class="panel-label">TOOL 005</div><h3>Cabinet terminal</h3></div><span class="panel-status">LOCAL SIMULATION</span></div>
+              <p>A command line interface for the cabinet. Try <code>help</code>, <code>about</code>, <code>date</code>, or <code>fortune</code>.</p>
+              <div class="terminal-window"><div class="terminal-title"><span>cabinet.exe</span><span>● ● ●</span></div><div class="terminal-output" id="terminal-output" aria-live="polite">CABINET OS [Version 1.0.0]<br>Type <b>help</b> to see available commands.<br></div><form id="terminal-form"><label for="terminal-input">visitor@cabinet:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form></div>
+            </article>
+            <article class="tool-panel">
+              <div class="panel-heading"><span class="panel-icon">✎</span><div><div class="panel-label">TOOL 006</div><h3>Word confetti</h3></div><span class="panel-status">LINGUISTIC FUN</span></div>
+              <p>Enter a word and the machine will turn it into a very official-sounding acronym.</p>
+              <input class="wide-input" id="acronym-input" maxlength="24" placeholder="Enter a word (e.g. BANANA)">
+              <div class="generated-output acronym-output" id="acronym-output">B.A.N.A.N.A. — Brilliantly Arranged Nonsense And Noteworthy Amusement</div>
+              <button class="button button-dark" id="acronym-generate">MAKE IT OFFICIAL ↗</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pixel-section content-wrap section-anchor" id="pixel-room">
+        <div class="section-heading">
+          <div><div class="section-kicker">04 / ART DEPARTMENT</div><h2>The pixel room<span class="period">.</span></h2></div>
+          <p>Twenty pixels wide. Twenty pixels tall. Infinite artistic potential.</p>
+        </div>
+        <div class="pixel-layout">
+          <div class="pixel-canvas-wrap"><div class="pixel-canvas-top"><span>UNTITLED_MASTERPIECE.pix</span><span id="pixel-count">0 / 400</span></div><div class="pixel-grid" id="pixel-grid" role="grid" aria-label="20 by 20 pixel drawing canvas"></div><div class="pixel-canvas-bottom"><span>20 × 20 PX</span><span>UNCOMPRESSED IMAGINATION</span></div></div>
+          <div class="pixel-tools"><div class="panel-label">YOUR ART SUPPLIES</div><h3>Make a little<br>something.</h3><p>Choose a colour, then click or drag across the canvas. You're an artist now.</p>
+            <div class="palette" id="pixel-palette" aria-label="Colour palette"></div>
+            <div class="custom-colour"><label for="custom-colour">CUSTOM COLOUR</label><input id="custom-colour" type="color" value="#f0643c"></div>
+            <div class="pixel-actions"><button class="button button-dark" id="pixel-clear">CLEAR CANVAS ↻</button><button class="button button-outline" id="pixel-download">DOWNLOAD PNG ↓</button></div>
+            <div class="pixel-tip"><b>TIP:</b> Start with a simple smiley face. Or a very small house. Or a very large pixel.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="field-section section-anchor" id="field-notes">
+        <div class="content-wrap">
+          <div class="section-heading">
+            <div><div class="section-kicker">05 / COLLECTED KNOWLEDGE</div><h2>Field notes & oddities<span class="period">.</span></h2></div>
+            <p>Facts from the real world. No goblins were consulted.</p>
+          </div>
+          <div class="field-grid">
+            <article class="field-card field-wide"><div class="field-number">NOTE 001 — SPACE</div><div class="field-art art-space">☾<span>✦</span><b>✳</b></div><div><h3>Space is aggressively quiet.</h3><p>Sound needs a medium to travel through, such as air or water. The near-vacuum of space doesn't provide one, so explosions in space movies are mostly there for the audience.</p><span class="field-tag">ASTRONOMY</span></div></article>
+            <article class="field-card"><div class="field-number">NOTE 002 — ANIMALS</div><div class="field-art art-octopus">◉<span>〰</span></div><h3>Octopuses have three hearts.</h3><p>Two pump blood to the gills, while one pumps it around the rest of the body. An unusually busy cardiovascular arrangement.</p><span class="field-tag">BIOLOGY</span></article>
+            <article class="field-card"><div class="field-number">NOTE 003 — COMPUTING</div><div class="field-art art-computer">▣</div><h3>The first website is still online.</h3><p>The first website, created at CERN, explained the World Wide Web project. A humble beginning for a very large place.</p><span class="field-tag">COMPUTING HISTORY</span></article>
+            <article class="field-card"><div class="field-number">NOTE 004 — NATURE</div><div class="field-art art-tree">♣</div><h3>Some trees communicate chemically.</h3><p>Plants can release airborne chemicals in response to damage, and neighbouring plants may respond to those signals. Nature has its own notification system.</p><span class="field-tag">BOTANY</span></article>
+            <article class="field-card"><div class="field-number">NOTE 005 — OCEAN</div><div class="field-art art-deep">≈<span>◌</span></div><h3>The ocean is still full of mysteries.</h3><p>Large parts of the deep ocean remain difficult to observe and map in detail. There is an awful lot of water down there.</p><span class="field-tag">OCEANOGRAPHY</span></article>
+            <article class="field-card field-wide field-wide-alt"><div class="field-number">NOTE 006 — EVERYDAY PHYSICS</div><div class="field-art art-prism">◈</div><div><h3>White light contains a spectrum.</h3><p>A prism can separate white light into a range of colours because different wavelengths bend by different amounts as they pass through the glass. Physics made a rainbow machine.</p><span class="field-tag">PHYSICS</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="big-quote"><div class="quote-mark">“</div><blockquote>The internet is a series of rooms, and someone forgot to label half the doors.</blockquote><span>— THE CABINET CURATOR, PROBABLY</span></section>
+
+      <section class="directory-section content-wrap section-anchor" id="directory">
+        <div class="section-heading">
+          <div><div class="section-kicker">06 / YOU ARE HERE</div><h2>The directory<span class="period">.</span></h2></div>
+          <p>For those who prefer a little structure with their chaos.</p>
+        </div>
+        <div class="directory-layout">
+          <div class="directory-map"><div class="map-title">CABINET FLOOR PLAN <span>NOT TO SCALE</span></div><div class="map-building">
+            <a href="#top" class="map-room room-home">LOBBY<small>00</small></a><a href="#arcade" class="map-room room-arcade">ARCADE<small>01</small></a><a href="#workshop" class="map-room room-workshop">WORKSHOP<small>02</small></a><a href="#field-notes" class="map-room room-field">FIELD NOTES<small>03</small></a><a href="#pixel-room" class="map-room room-pixel">PIXEL ROOM<small>04</small></a><a href="#guestbook" class="map-room room-guest">GUESTBOOK<small>05</small></a><div class="map-hall">MAIN HALLWAY ↔</div>
+          </div><div class="map-legend"><span><i class="legend-orange"></i> PLAY</span><span><i class="legend-blue"></i> EXPERIMENT</span><span><i class="legend-green"></i> LEARN</span><span><i class="legend-purple"></i> CREATE</span></div></div>
+          <div class="directory-list"><div class="directory-item"><span>00</span><div><b>Main lobby</b><small>The beginning of the beginning</small></div><a href="#top">↗</a></div><div class="directory-item"><span>01</span><div><b>The arcade</b><small>Games, scores, and questionable skill</small></div><a href="#arcade">↗</a></div><div class="directory-item"><span>02</span><div><b>The workshop</b><small>Generators, timers, and terminal tricks</small></div><a href="#workshop">↗</a></div><div class="directory-item"><span>03</span><div><b>Field notes</b><small>Interesting things from outside</small></div><a href="#field-notes">↗</a></div><div class="directory-item"><span>04</span><div><b>Pixel room</b><small>Make pixel art and download it</small></div><a href="#pixel-room">↗</a></div><div class="directory-item"><span>05</span><div><b>Guestbook</b><small>Leave a message on this device</small></div><a href="#guestbook">↗</a></div></div>
+        </div>
+      </section>
+
+      <section class="guestbook-section section-anchor" id="guestbook">
+        <div class="content-wrap guestbook-layout">
+          <div class="guestbook-copy"><div class="section-kicker">07 / SIGN THE VISITOR LOG</div><h2>Have a nice<br><em>internet day.</em></h2><p>Leave a message for the next curious person who wanders through. Messages are stored locally in your browser, not sent to a server.</p><div class="guestbook-stamp">VISITOR<br>APPROVED <b>✳</b></div></div>
+          <div class="guestbook-form-wrap"><form id="guestbook-form" class="guestbook-form"><label for="guest-name">YOUR NAME / ALIAS</label><input id="guest-name" maxlength="32" placeholder="An internet explorer" required><label for="guest-message">YOUR MESSAGE</label><textarea id="guest-message" maxlength="220" rows="4" placeholder="This place is suspiciously large..." required></textarea><div class="form-bottom"><span id="guest-char-count">0 / 220</span><button class="button button-dark" type="submit">ADD TO THE BOOK ↗</button></div></form><div class="guest-messages" id="guest-messages"><div class="empty-book">The guestbook is open. You could be the first entry.</div></div></div>
+        </div>
+      </section>
+
+      <section class="last-stop content-wrap">
+        <div class="last-stop-card"><div class="last-stop-stars">✳ ✦ ✳</div><div class="section-kicker">YOU HAVE REACHED THE CURRENT END</div><h2>Wait. Did you<br>see <em>everything?</em></h2><p>There are probably things you missed. There are definitely things we forgot to put here. That's the magic of a very large website.</p><a class="button button-primary" href="#top">BACK TO THE TOP ↑</a><div class="last-stop-label">END OF PAGE <span>FOR NOW</span></div></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">IC<span>✳</span></span><span class="brand-copy"><strong>THE INTERNET CABINET</strong><small>EST. SOMEWHERE ON THE INTERNET</small></span></a><p>A small corner of the web with an unreasonable amount of corners.</p><div class="footer-links"><a href="#top">HOME</a><a href="#directory">DIRECTORY</a><a href="#guestbook">GUESTBOOK</a><a href="#workshop">TOOLS</a></div></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> THE INTERNET CABINET. MADE OF BITS.</span><span>BUILT WITH HTML · CSS · JAVASCRIPT</span><a href="#top">RETURN TO TOP ↑</a></div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

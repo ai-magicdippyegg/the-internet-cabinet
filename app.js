@@ -1,0 +1,478 @@
+(() => {
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const toast = (message) => {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toast.timeout);
+    toast.timeout = setTimeout(() => el.classList.remove("show"), 2400);
+  };
+
+  // Header, live clock, visit counter, and colour themes.
+  const clock = $("#live-clock");
+  const updateClock = () => {
+    if (clock) clock.textContent = new Intl.DateTimeFormat(undefined, {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
+  $("#year").textContent = new Date().getFullYear();
+
+  let visit = 1;
+  try {
+    visit = Number(localStorage.getItem("cabinet-visits") || 0) + 1;
+    localStorage.setItem("cabinet-visits", String(visit));
+  } catch (_) {}
+  $("#visit-counter").textContent = "VISITOR #" + String(visit).padStart(3, "0");
+
+  const themeButton = $("#theme-toggle");
+  try {
+    if (localStorage.getItem("cabinet-theme") === "night") document.body.classList.add("theme-night");
+  } catch (_) {}
+  themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("theme-night");
+    const mode = document.body.classList.contains("theme-night") ? "night" : "day";
+    try { localStorage.setItem("cabinet-theme", mode); } catch (_) {}
+    toast(mode === "night" ? "Night shift activated." : "Daylight restored.");
+  });
+
+  const nav = $("#main-nav");
+  const menuToggle = $("#menu-toggle");
+  menuToggle.addEventListener("click", () => {
+    const opened = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(opened));
+  });
+  $$(".nav-link").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }));
+  const sections = $$("main section[id]");
+  const navLinks = $$(".nav-link");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    sections.forEach(section => observer.observe(section));
+  }
+
+  const surpriseTargets = ["#arcade", "#workshop", "#pixel-room", "#field-notes", "#directory", "#guestbook"];
+  $("#surprise-me").addEventListener("click", () => {
+    const target = surpriseTargets[Math.floor(Math.random() * surpriseTargets.length)];
+    document.querySelector(target).scrollIntoView({ behavior: "smooth" });
+    toast("The cabinet has chosen your next destination.");
+  });
+
+  // Game 001: number goblin.
+  let secretNumber = Math.floor(Math.random() * 100) + 1;
+  let guessCount = 0;
+  const guessInput = $("#guess-input");
+  const guessFeedback = $("#guess-feedback");
+  const submitGuess = () => {
+    const value = Number(guessInput.value);
+    if (!Number.isInteger(value) || value < 1 || value > 100) {
+      guessFeedback.textContent = "Choose a whole number from 1 to 100.";
+      return;
+    }
+    guessCount++;
+    if (value === secretNumber) {
+      guessFeedback.textContent = "You got it in " + guessCount + (guessCount === 1 ? " guess!" : " guesses!") + " The goblin is impressed.";
+      toast("Goblin defeated. Congratulations.");
+      guessInput.disabled = true;
+      $("#guess-submit").disabled = true;
+    } else {
+      const distance = Math.abs(value - secretNumber);
+      const hint = distance <= 5 ? "VERY close!" : distance <= 15 ? "Getting warmer." : "Not even remotely.";
+      guessFeedback.textContent = (value < secretNumber ? "Too low. " : "Too high. ") + hint + " Attempts: " + guessCount + ".";
+    }
+    guessInput.select();
+  };
+  $("#guess-submit").addEventListener("click", submitGuess);
+  guessInput.addEventListener("keydown", event => { if (event.key === "Enter") submitGuess(); });
+  $("#guess-reset").addEventListener("click", () => {
+    secretNumber = Math.floor(Math.random() * 100) + 1;
+    guessCount = 0;
+    guessInput.value = "";
+    guessInput.disabled = false;
+    $("#guess-submit").disabled = false;
+    guessFeedback.textContent = "A new number. A new goblin. Good luck.";
+  });
+
+  // Game 002: rock, paper, scissors.
+  const rpsScore = { you: 0, draw: 0, cpu: 0 };
+  const rpsOptions = ["rock", "paper", "scissors"];
+  const rpsNames = { rock: "Rock", paper: "Paper", scissors: "Scissors" };
+  $$("[data-rps]").forEach(button => button.addEventListener("click", () => {
+    const you = button.dataset.rps;
+    const cpu = rpsOptions[Math.floor(Math.random() * 3)];
+    let result;
+    if (you === cpu) { result = "draw"; rpsScore.draw++; }
+    else if ((you === "rock" && cpu === "scissors") || (you === "paper" && cpu === "rock") || (you === "scissors" && cpu === "paper")) {
+      result = "win"; rpsScore.you++;
+    } else { result = "lose"; rpsScore.cpu++; }
+    $("#rps-feedback").textContent = "You: " + rpsNames[you] + " · Cabinet: " + rpsNames[cpu] + " — " + (result === "win" ? "You win!" : result === "draw" ? "It's a draw!" : "Cabinet wins!");
+    $("#rps-you").textContent = rpsScore.you;
+    $("#rps-draw").textContent = rpsScore.draw;
+    $("#rps-cpu").textContent = rpsScore.cpu;
+  }));
+
+  // Game 003: ten-second click challenge.
+  let clickCount = 0, clickTime = 10, clickInterval = null, clickRunning = false;
+  const clickButton = $("#click-start");
+  const renderClick = () => { $("#click-count").textContent = clickCount; };
+  const finishClick = () => {
+    clearInterval(clickInterval);
+    clickRunning = false;
+    clickButton.disabled = false;
+    clickButton.textContent = "TRY AGAIN";
+    $("#click-feedback").textContent = "Time! You managed " + clickCount + " clicks. " + (clickCount >= 50 ? "Your mouse is a blur." : clickCount >= 25 ? "A respectable clicking performance." : "A warm-up round, perhaps?");
+    $("#click-timer-bar").style.width = "0%";
+  };
+  clickButton.addEventListener("click", () => {
+    clickCount = 0; clickTime = 10; clickRunning = true;
+    renderClick();
+    clickButton.disabled = true;
+    clickButton.textContent = "GO GO GO!";
+    $("#click-feedback").textContent = "Click the big button as many times as you can!";
+    $("#click-timer-bar").style.width = "100%";
+    const started = Date.now();
+    clickInterval = setInterval(() => {
+      clickTime = Math.max(0, 10 - (Date.now() - started) / 1000);
+      $("#click-timer-bar").style.width = (clickTime * 10) + "%";
+      if (clickTime <= 0) finishClick();
+    }, 50);
+  });
+  clickButton.addEventListener("click", () => {});
+  // The same button starts the round; a second target receives clicks while the round is active.
+  const clickDisplay = $("#click-count").parentElement;
+  clickDisplay.setAttribute("role", "button");
+  clickDisplay.setAttribute("tabindex", "0");
+  clickDisplay.setAttribute("aria-label", "Click here to increase your score during the challenge");
+  const countClick = () => { if (clickRunning) { clickCount++; renderClick(); } };
+  clickDisplay.addEventListener("click", countClick);
+  clickDisplay.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); countClick(); } });
+  $("#click-feedback").textContent = "Press start, then click the number to score.";
+  // A large clickable number is the target; start control is separate.
+
+  // Game 004: sequence memory.
+  const pads = $$("[data-pad]");
+  let memorySequence = [], memoryPosition = 0, memoryBusy = false;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const flashPad = async index => {
+    pads[index].classList.add("active");
+    await wait(360);
+    pads[index].classList.remove("active");
+    await wait(130);
+  };
+  const playSequence = async () => {
+    memoryBusy = true;
+    $("#memory-feedback").textContent = "Watch the pattern...";
+    await wait(300);
+    for (const number of memorySequence) await flashPad(number);
+    memoryPosition = 0;
+    memoryBusy = false;
+    $("#memory-feedback").textContent = "Your turn. Repeat the pattern!";
+  };
+  const startMemory = () => {
+    memorySequence = [Math.floor(Math.random() * 4)];
+    playSequence();
+  };
+  $("#memory-start").addEventListener("click", startMemory);
+  pads.forEach((pad, index) => pad.addEventListener("click", async () => {
+    if (memoryBusy || !memorySequence.length) return;
+    await flashPad(index);
+    if (memorySequence[memoryPosition] !== index) {
+      $("#memory-feedback").textContent = "Oops. You reached " + memorySequence.length + " step(s). Try again!";
+      memorySequence = [];
+      return;
+    }
+    memoryPosition++;
+    if (memoryPosition === memorySequence.length) {
+      $("#memory-feedback").textContent = "Correct! Level " + (memorySequence.length + 1) + " incoming...";
+      memoryBusy = true;
+      await wait(650);
+      memorySequence.push(Math.floor(Math.random() * 4));
+      playSequence();
+    }
+  }));
+
+  // Workshop 001: excuse generator.
+  const excuses = [
+    "The printer is currently negotiating with the paper.",
+    "My keyboard has entered a period of personal reflection.",
+    "A small administrative cloud is blocking the route.",
+    "The task has been temporarily misplaced in another dimension.",
+    "My computer is performing an interpretive dance with its updates.",
+    "The spreadsheet and I are no longer on speaking terms.",
+    "A committee of very small hamsters has requested a delay.",
+    "I was waiting for the loading spinner to finish its performance.",
+    "The internet goblin needed to borrow my attention.",
+    "The file exists, but only on Tuesdays.",
+    "I accidentally sorted my thoughts alphabetically.",
+    "The instructions were written in a font I have not unlocked yet.",
+    "The situation is under control, just not by me.",
+    "I have encountered an unexpected amount of yesterday."
+  ];
+  $("#excuse-generate").addEventListener("click", () => {
+    $("#excuse-output").textContent = excuses[Math.floor(Math.random() * excuses.length)];
+  });
+
+  // Workshop 002: colour laboratory.
+  const colourNames = ["Mossy Keyboard", "Suspicious Apricot", "Late Afternoon", "Basement Window", "Soft Static", "Ocean Receipt", "Dusty Planet", "Almost Mint", "Old Monitor", "Velvet Button", "Electric Pickle", "Quiet Tangerine", "Library Carpet", "Blueberry Circuit", "Moonlit Puddle", "Unclaimed Umbrella"];
+  const colourPersonalities = ["It knows a surprisingly large amount about birds.", "Quietly confident. Probably owns a filing cabinet.", "The colour equivalent of a comfy chair.", "Has definitely seen some things.", "Mildly chaotic, but in a helpful way.", "Would bring snacks to a meeting."];
+  $("#colour-generate").addEventListener("click", () => {
+    const hex = "#" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, "0").toUpperCase();
+    $("#colour-swatch").style.background = hex;
+    $("#colour-name").textContent = colourNames[Math.floor(Math.random() * colourNames.length)];
+    $("#colour-hex").textContent = hex;
+    $("#colour-hex").title = colourPersonalities[Math.floor(Math.random() * colourPersonalities.length)];
+  });
+
+  // Workshop 003: imaginary units.
+  const unitInput = $("#unit-input");
+  const updateUnit = () => {
+    const amount = Number(unitInput.value);
+    $("#unit-result").textContent = (Number.isFinite(amount) ? amount : 0) + " bananas = " + ((Number.isFinite(amount) ? amount : 0) * 4) + " pocket hamsters";
+  };
+  unitInput.addEventListener("input", updateUnit);
+  updateUnit();
+
+  // Workshop 004: timer.
+  let timerSeconds = 60, timerRemaining = 60, timerInterval = null, timerRunning = false;
+  const renderTimer = () => {
+    const mins = Math.floor(timerRemaining / 60);
+    const secs = timerRemaining % 60;
+    $("#timer-readout").textContent = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  };
+  const stopTimer = () => { clearInterval(timerInterval); timerInterval = null; timerRunning = false; $("#timer-start").textContent = "START"; };
+  $$(".timer-presets button").forEach(button => button.addEventListener("click", () => {
+    stopTimer();
+    timerSeconds = Number(button.dataset.seconds);
+    timerRemaining = timerSeconds;
+    $$(".timer-presets button").forEach(b => b.classList.toggle("selected", b === button));
+    $("#timer-feedback").textContent = "Timer set. Time is standing by.";
+    renderTimer();
+  }));
+  $("#timer-start").addEventListener("click", () => {
+    if (timerRunning) { stopTimer(); $("#timer-feedback").textContent = "Timer paused."; return; }
+    if (timerRemaining <= 0) timerRemaining = timerSeconds;
+    timerRunning = true;
+    $("#timer-start").textContent = "PAUSE";
+    $("#timer-feedback").textContent = "The clock is doing its thing.";
+    timerInterval = setInterval(() => {
+      timerRemaining--;
+      renderTimer();
+      if (timerRemaining <= 0) {
+        stopTimer();
+        $("#timer-feedback").textContent = "Time's up! You have successfully experienced a minute.";
+        toast("Timer complete!");
+      }
+    }, 1000);
+  });
+  $("#timer-reset").addEventListener("click", () => {
+    stopTimer(); timerRemaining = timerSeconds; renderTimer();
+    $("#timer-feedback").textContent = "Back to the beginning.";
+  });
+  renderTimer();
+
+  // Workshop 005: harmless simulated terminal.
+  const terminalOutput = $("#terminal-output");
+  const terminalForm = $("#terminal-form");
+  const terminalInput = $("#terminal-input");
+  const terminalLines = [
+    "The terminal is a simulation. No system commands are executed.",
+    "The cabinet is bigger on the inside.",
+    "A suspiciously small pigeon has been promoted to manager.",
+    "Error 418: I am a teapot. Please bring a cup.",
+    "Today's forecast: scattered pixels with a chance of nonsense.",
+    "You are doing an excellent job of pressing keys."
+  ];
+  const terminalCommands = {
+    help: "AVAILABLE COMMANDS<br><b>help</b> — list commands<br><b>about</b> — about the cabinet<br><b>date</b> — current local date<br><b>fortune</b> — receive wisdom<br><b>rooms</b> — list departments<br><b>clear</b> — clear terminal<br><b>whoami</b> — identify visitor<br><b>sudo</b> — absolutely not",
+    about: "CABINET OS 1.0.0<br>A purely imaginary operating environment for a very real website.<br>Built from HTML, CSS, JavaScript, and an unreasonable amount of enthusiasm.",
+    date: () => new Date().toString(),
+    fortune: () => terminalLines[Math.floor(Math.random() * terminalLines.length)],
+    rooms: "LOBBY · ARCADE · WORKSHOP · PIXEL ROOM · FIELD NOTES · DIRECTORY · GUESTBOOK",
+    whoami: "visitor — curious, probably needs a snack",
+    sudo: "Nice try. The cabinet is not granting administrator privileges today.",
+    ls: "arcade/  workshop/  field-notes/  pixel-room/  guestbook/  questionable-ideas.txt",
+    pwd: "/cabinet/very-large-website",
+    ping: "pong. pong. pong. You have excellent reflexes.",
+    coffee: " ☕ Coffee subroutine activated. Please imagine a satisfying sip."
+  };
+  terminalForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const command = terminalInput.value.trim().toLowerCase();
+    if (!command) return;
+    const line = document.createElement("div");
+    line.innerHTML = '<span style="color:#9ec59a">visitor@cabinet:~$</span> ' + escapeHtml(command);
+    terminalOutput.appendChild(line);
+    const response = terminalCommands[command];
+    const result = document.createElement("div");
+    if (command === "clear") terminalOutput.innerHTML = "";
+    else {
+      result.innerHTML = typeof response === "function" ? escapeHtml(response()) : response || "Command not found. Type <b>help</b> for a list of commands.";
+      result.style.marginBottom = "7px";
+      terminalOutput.appendChild(result);
+    }
+    terminalInput.value = "";
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  });
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  }
+
+  // Workshop 006: acronym generator.
+  const acronymWords = ["Absolutely", "Brilliant", "Curious", "Delightful", "Excellent", "Fantastic", "Genuinely", "Highly", "Incredible", "Jolly", "Kindly", "Legendary", "Magnificent", "Noteworthy", "Oddly", "Possibly", "Quite", "Remarkably", "Splendid", "Terrific", "Unreasonably", "Very", "Wonderful", "X-traordinary", "Yearly", "Zesty"];
+  const acronymInput = $("#acronym-input");
+  const makeAcronym = () => {
+    const word = (acronymInput.value.trim() || "CABINET").replace(/[^a-z]/gi, "").toUpperCase().slice(0, 20);
+    if (!word) { $("#acronym-output").textContent = "Please enter at least one letter."; return; }
+    const words = [...word].map(letter => {
+      const pool = acronymWords.filter(item => item[0].toUpperCase() === letter);
+      return letter + ". " + (pool.length ? pool[Math.floor(Math.random() * pool.length)] : "Extraordinary");
+    });
+    $("#acronym-output").textContent = word.split("").join(". ") + ". — " + words.map(item => item.slice(3)).join(" ");
+  };
+  $("#acronym-generate").addEventListener("click", makeAcronym);
+  acronymInput.addEventListener("keydown", event => { if (event.key === "Enter") makeAcronym(); });
+
+  // Pixel room: 20 x 20 local canvas.
+  const pixelGrid = $("#pixel-grid");
+  const pixelColours = ["#f0643c", "#e7bf4e", "#6d9274", "#4d7890", "#866fa6", "#d78fa1", "#282d28", "#a9a99b", "#f4efe2", "#ffffff", "#8e624c", "#7d9ca1"];
+  let selectedColour = pixelColours[0];
+  let painted = new Set();
+  let pointerPainting = false;
+  for (let i = 0; i < 400; i++) {
+    const pixel = document.createElement("button");
+    pixel.type = "button";
+    pixel.setAttribute("role", "gridcell");
+    pixel.setAttribute("aria-label", "Pixel " + (i + 1));
+    pixel.dataset.pixel = String(i);
+    pixelGrid.appendChild(pixel);
+  }
+  const updatePixelCount = () => { $("#pixel-count").textContent = painted.size + " / 400"; };
+  const paint = pixel => {
+    if (!pixel || !pixel.dataset.pixel) return;
+    const index = Number(pixel.dataset.pixel);
+    pixel.style.background = selectedColour;
+    painted.add(index);
+    updatePixelCount();
+  };
+  pixelColours.forEach((colour, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.style.background = colour;
+    button.title = colour;
+    button.setAttribute("aria-label", "Select colour " + colour);
+    if (index === 0) button.classList.add("selected");
+    button.addEventListener("click", () => {
+      selectedColour = colour;
+      $$("#pixel-palette button").forEach(item => item.classList.toggle("selected", item === button));
+    });
+    $("#pixel-palette").appendChild(button);
+  });
+  pixelGrid.addEventListener("pointerdown", event => {
+    const target = event.target.closest("[data-pixel]");
+    if (!target) return;
+    pointerPainting = true;
+    paint(target);
+  });
+  pixelGrid.addEventListener("pointerover", event => {
+    if (!pointerPainting || event.pointerType === "touch") return;
+    paint(event.target.closest("[data-pixel]"));
+  });
+  window.addEventListener("pointerup", () => { pointerPainting = false; });
+  pixelGrid.addEventListener("click", event => paint(event.target.closest("[data-pixel]")));
+  $("#custom-colour").addEventListener("input", event => {
+    selectedColour = event.target.value;
+    $$("#pixel-palette button").forEach(button => button.classList.remove("selected"));
+  });
+  $("#pixel-clear").addEventListener("click", () => {
+    $$("[data-pixel]", pixelGrid).forEach(pixel => pixel.style.background = "#fbf8ef");
+    painted.clear(); updatePixelCount(); toast("A fresh blank canvas.");
+  });
+  $("#pixel-download").addEventListener("click", () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 400; canvas.height = 400;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#fbf8ef"; context.fillRect(0, 0, 400, 400);
+    $$("[data-pixel]", pixelGrid).forEach((pixel, index) => {
+      if (pixel.style.background) {
+        context.fillStyle = pixel.style.background;
+        context.fillRect((index % 20) * 20, Math.floor(index / 20) * 20, 20, 20);
+      }
+    });
+    const link = document.createElement("a");
+    link.download = "cabinet-pixel-art.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    toast("Your masterpiece has been downloaded.");
+  });
+
+  // Guestbook: entries are intentionally local to this browser only.
+  const guestForm = $("#guestbook-form");
+  const guestName = $("#guest-name");
+  const guestMessage = $("#guest-message");
+  const guestMessages = $("#guest-messages");
+  const charCount = $("#guest-char-count");
+  const renderGuestbook = () => {
+    let entries = [];
+    try { entries = JSON.parse(localStorage.getItem("cabinet-guestbook") || "[]"); } catch (_) {}
+    guestMessages.innerHTML = "";
+    if (!entries.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-book";
+      empty.textContent = "The guestbook is open. You could be the first entry.";
+      guestMessages.appendChild(empty);
+      return;
+    }
+    entries.slice().reverse().forEach(entry => {
+      const article = document.createElement("article");
+      article.className = "guest-entry";
+      const title = document.createElement("strong");
+      title.textContent = entry.name;
+      const time = document.createElement("time");
+      time.textContent = entry.date;
+      const message = document.createElement("p");
+      message.textContent = entry.message;
+      article.append(title, time, message);
+      guestMessages.appendChild(article);
+    });
+  };
+  guestMessage.addEventListener("input", () => { charCount.textContent = guestMessage.value.length + " / 220"; });
+  guestForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = guestName.value.trim().slice(0, 32);
+    const message = guestMessage.value.trim().slice(0, 220);
+    if (!name || !message) return;
+    let entries = [];
+    try { entries = JSON.parse(localStorage.getItem("cabinet-guestbook") || "[]"); } catch (_) {}
+    entries.push({ name, message, date: new Date().toLocaleDateString() });
+    entries = entries.slice(-30);
+    try { localStorage.setItem("cabinet-guestbook", JSON.stringify(entries)); }
+    catch (_) { toast("This browser could not save the entry."); return; }
+    guestForm.reset();
+    charCount.textContent = "0 / 220";
+    renderGuestbook();
+    toast("Your note has been added to this browser's guestbook.");
+  });
+  renderGuestbook();
+
+  // A handful of pleasant little usability details.
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.focus();
+    }
+  });
+  console.info("The Internet Cabinet is open. Welcome in.");
+})();
